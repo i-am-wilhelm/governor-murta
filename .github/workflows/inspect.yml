@@ -1,0 +1,19 @@
+name: Inspect BackGold CLI
+on:
+  push:
+    branches: [ci-inspect]
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: |
+          npx backgold --help || true
+          npx backgold link --help || true
+          npx backgold deploy --help || true
+          ls node_modules/@backgold/cli
+          cat node_modules/@backgold/cli/README.md || true
+          cat node_modules/@backgold/cli/package.json
