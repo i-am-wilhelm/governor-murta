@@ -18,8 +18,8 @@ jobs:
     env:
       HAS_TOKEN: ${{ secrets.BACKGOLD_DEPLOY_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm install
@@ -28,7 +28,10 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
       - name: Deploy
         if: env.HAS_TOKEN == 'true'
-        run: npx backgold deploy --no-build --promote
+        run: |
+          [ -f backgold.json ] || npx backgold link
+          npx backgold whoami
+          npx backgold deploy --no-build --promote
         env:
           BACKGOLD_DEPLOY_TOKEN: ${{ secrets.BACKGOLD_DEPLOY_TOKEN }}
       - name: Skip deploy (no token yet)

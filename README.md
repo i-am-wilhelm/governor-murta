@@ -44,7 +44,8 @@ and in GitHub under **Settings → Secrets and variables → Actions → Variabl
 2. In GitHub, open this repo's **Settings → Secrets and variables → Actions** and add
    a repository secret named `BACKGOLD_DEPLOY_TOKEN` with that token.
 3. Push to `main` (or run the workflow by hand from the **Actions** tab). The site
-   builds and goes live.
+   builds and goes live. The workflow runs `backgold link` itself, so no
+   `backgold.json` needs to be committed.
 
 ### By hand
 
