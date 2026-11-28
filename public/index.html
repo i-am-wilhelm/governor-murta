@@ -738,7 +738,7 @@ footer a:hover{color:var(--gold-2)}
         <button class="amt" data-amt="500">$500</button>
         <button class="amt" data-amt="other">Other</button>
       </div>
-      <a class="btn" style="margin-top:14px;width:100%" href="#donate" id="giveBtn">Give $39</a>
+      <a class="btn" style="margin-top:14px;width:100%" href="/donate?amount=39&amp;utm_source=governormurta.com&amp;utm_medium=website&amp;utm_campaign=give-button" id="giveBtn">Give $39</a>
       <p class="fine">Processed securely by BackGold. Contributions to a Washington gubernatorial candidate are limited per election under PDC rules; the current limit and required contributor information are shown at checkout. Contributions are not tax deductible.</p>
     </div>
   </div>
@@ -1253,7 +1253,7 @@ window.PIT=(function(){
 
   /* ---------- donate chips ---------- */
   const give=$('#giveBtn');
-  $('#amounts').addEventListener('click',e=>{const b=e.target.closest('.amt');if(!b)return;$$('.amt').forEach(x=>x.classList.remove('on'));b.classList.add('on');give.textContent=b.dataset.amt==='other'?'Give':'Give $'+b.dataset.amt;});
+  $('#amounts').addEventListener('click',e=>{const b=e.target.closest('.amt');if(!b)return;$$('.amt').forEach(x=>x.classList.remove('on'));b.classList.add('on');const other=b.dataset.amt==='other';give.textContent=other?'Give':'Give $'+b.dataset.amt;const u=new URL(give.href);if(other)u.searchParams.delete('amount');else u.searchParams.set('amount',b.dataset.amt);give.href=u.toString();});
 
   /* ---------- the Pit entrances ---------- */
   $('#lip').addEventListener('click',()=>PIT.open());
