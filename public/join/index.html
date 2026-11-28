@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join the Party · Murta for Governor · Washington 2028</title>
+<meta name="description" content="Become a member of the Libertarian Party of Washington in five minutes. One form, four steps, walked through track by track.">
+<meta name="theme-color" content="#070709">
+<link rel="canonical" href="%SITE_URL%/join/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murta for Governor">
+<meta property="og:title" content="Join the Libertarian Party of Washington · Murta for Governor">
+<meta property="og:description" content="Five minutes, one form. A track-by-track walk through becoming a member of the Libertarian Party of Washington.">
+<meta property="og:url" content="%SITE_URL%/join/">
+<meta property="og:image" content="%SITE_URL%/images/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Justin Murta for Governor, Stoke the Fire.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@justinmurta1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#070709; --black-2:#0F0F13; --black-3:#17171D;
+    --white:#F7F4EC; --ink:#070709; --ink-mute:#5C584E; --fog:rgba(247,244,236,.66);
+    --gold:#C9A227; --gold-2:#F5D77C; --gold-3:#8A6D14; --gold-dim:rgba(201,162,39,.30);
+    --line:rgba(201,162,39,.38); --red:#E0533A;
+    --display:"Syncopate","Orbitron","Arial Black",Impact,sans-serif;
+    --num:"Orbitron","Syncopate","Arial Black",sans-serif;
+    --body:"Outfit","Helvetica Neue",Arial,sans-serif;
+    --mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.2,.7,.2,1); --cut:12px; --max:1200px; --navh:70px;
+    --gutter-l:max(16px,env(safe-area-inset-left,0px)); --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--white);background-color:var(--black);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background-image:repeating-linear-gradient(60deg,transparent 0 46px,rgba(201,162,39,.035) 46px 47px),repeating-linear-gradient(-60deg,transparent 0 46px,rgba(201,162,39,.035) 46px 47px)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--black)}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:700;text-transform:uppercase;margin:0}
+  .wrap{max-width:var(--max);margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+  .skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--black);padding:10px 14px;z-index:99;font-family:var(--mono)}
+  .skip:focus{left:12px}
+
+  /* playhead */
+  #playhead{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:55;background:rgba(201,162,39,.12)}
+  #playhead i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));box-shadow:0 0 14px var(--gold-2)}
+  #playhead b{position:absolute;top:-5px;left:0;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:var(--gold-2);box-shadow:0 0 0 3px var(--black),0 0 16px var(--gold-2)}
+
+  /* nav */
+  nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,7,9,.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo .mark{width:44px;height:44px;display:grid;place-items:center;font-family:var(--num);font-weight:900;font-size:14px;color:var(--black);background:var(--gold);letter-spacing:.06em;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .eq{display:flex;align-items:flex-end;gap:2px;height:20px}
+  .eq i{width:3px;background:var(--gold);height:30%;transform-origin:center bottom;animation:eq 1.1s ease-in-out infinite;box-shadow:0 0 6px var(--gold-dim)}
+  .eq i:nth-child(2){animation-delay:.15s;height:60%}.eq i:nth-child(3){animation-delay:.3s;height:45%}.eq i:nth-child(4){animation-delay:.45s;height:80%}.eq i:nth-child(5){animation-delay:.6s;height:35%}
+  @keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+  .logo .name{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+  .logo .name small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.3em;color:var(--gold);font-weight:400}
+  .links{display:flex;gap:22px;margin-left:auto}
+  .links a{text-decoration:none;font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fog)}
+  .links a:hover{color:var(--gold-2)}
+
+  /* buttons */
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border:0;background:var(--gold);color:var(--black);font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:all .25s var(--ease);
+    clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+  .btn:hover{background:var(--gold-2);box-shadow:0 0 28px var(--gold-dim)}
+  .btn.ghost{background:transparent;color:var(--gold-2);box-shadow:inset 0 0 0 1.5px var(--gold)}
+  .btn.ghost:hover{background:rgba(201,162,39,.12)}
+  .btn.sm{padding:10px 16px;font-size:.66rem}
+  .btn.big{padding:20px 34px;font-size:.86rem;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 30px rgba(245,215,124,.55)}}
+
+  /* shared bits */
+  .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .rule{position:relative;height:1px;background:linear-gradient(90deg,var(--gold),var(--line) 30%,var(--line) 70%,var(--gold));margin-block:12px 30px}
+  .rule::before,.rule::after{content:"";position:absolute;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:var(--gold-2);box-shadow:0 0 10px var(--gold-dim)}
+  .rule::before{left:0}.rule::after{right:0}
+  .track{display:flex;align-items:baseline;gap:18px;margin-bottom:6px;flex-wrap:wrap}
+  .track .no{font-family:var(--num);font-size:.72rem;letter-spacing:.26em;color:var(--gold)}
+  .track .dur{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;color:var(--gold);opacity:.85}
+
+  /* hero */
+  .hero{min-height:calc(100vh - var(--navh));display:grid;align-items:center;padding-block:80px 100px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto -10% -45% -10%;height:90%;background:radial-gradient(closest-side,rgba(201,162,39,.16),transparent);pointer-events:none}
+  .hero h1{font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:.04em;line-height:1.04;margin:18px 0 22px}
+  .hero h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 26px var(--gold-dim)}
+  .hero .lead{font-size:clamp(1.1rem,2vw,1.45rem);font-weight:300;max-width:52ch;line-height:1.45;color:var(--fog);margin:0 0 34px}
+  .hero .row{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:56px}
+  .stat{padding:16px 18px 16px 22px;display:grid;gap:4px;background:rgba(7,7,9,.62);backdrop-filter:blur(5px);border-left:3px solid var(--gold);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+  .stat b{font-family:var(--num);font-weight:900;font-size:2rem;color:var(--gold-2);line-height:1}
+  .stat span{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fog)}
+  .cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
+
+  /* setlist header */
+  .setlist{padding-top:clamp(64px,8vw,112px);background:var(--black-2);border-top:1px solid var(--line)}
+  .setlist h2{font-size:clamp(1.3rem,3vw,2.3rem)}
+
+  /* scrolly */
+  .scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;background:var(--black-2)}
+  .deckwrap{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));display:flex;align-items:center;justify-content:center}
+  .steps{padding:18vh 0 36vh}
+  .step{min-height:82vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transition:opacity .5s var(--ease)}
+  .step.on{opacity:1}
+  .step .n{font-family:var(--num);font-size:3.2rem;font-weight:900;color:var(--gold);line-height:1;text-shadow:0 0 16px var(--gold-dim);margin-bottom:12px}
+  .step h3{font-size:clamp(1.15rem,2.4vw,1.7rem);letter-spacing:.1em;line-height:1.2;margin-bottom:16px}
+  .step p{margin:0 0 14px;max-width:46ch;color:var(--fog)}
+  .step p strong{color:var(--white);font-weight:500}
+  .step ul{margin:4px 0 16px;padding:0;list-style:none;display:grid;gap:8px;max-width:46ch}
+  .step li{position:relative;padding-left:20px;color:var(--fog)}
+  .step li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+  .note{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-left:2px solid var(--gold);padding-left:10px;align-self:flex-start;margin-top:6px}
+
+  /* the deck */
+  .deck{width:min(440px,100%);position:relative;padding:22px;background:var(--black);box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -40px rgba(0,0,0,.9);
+    clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
+  .deck::before{content:"";position:absolute;right:14px;top:14px;width:26px;height:26px;background:repeating-conic-gradient(from 180deg at 100% 0,var(--gold) 0 1deg,transparent 1deg 12deg);opacity:.7}
+  .deck-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-right:34px}
+  .deck-head .eq{height:16px}
+  .deck-head .lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fog)}
+  .deck-head .bpm{margin-left:auto;font-family:var(--num);font-size:.68rem;color:var(--gold-2);letter-spacing:.14em}
+  .meter{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:20px}
+  .meter i{height:6px;background:var(--black-3);transition:background .4s,box-shadow .4s;clip-path:polygon(3px 0,100% 0,100% calc(100% - 3px),calc(100% - 3px) 100%,0 100%,0 3px)}
+  .meter i.lit{background:var(--gold);box-shadow:0 0 10px var(--gold-dim)}
+  .screen{display:none;animation:drop .5s var(--ease)}
+  .screen.on{display:block}
+  @keyframes drop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .screen h4{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;margin:0 0 16px;color:var(--gold-2)}
+  .field{margin-bottom:10px}
+  .field span{display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--fog);margin-bottom:4px}
+  .field div{padding:10px 12px;background:var(--black-2);box-shadow:inset 0 0 0 1px var(--black-3);font-size:.95rem;min-height:40px;display:flex;align-items:center;gap:10px;
+    clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+  .field div.hot{box-shadow:inset 0 0 0 1px var(--gold)}
+  .chip{font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:3px 7px}
+  .caret::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--gold-2);margin-left:2px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--black-2);box-shadow:inset 0 0 0 1px var(--line);font-size:.95rem;
+    clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+  .box{flex:0 0 22px;height:22px;box-shadow:inset 0 0 0 1.5px var(--gold);display:grid;place-items:center;transition:background .3s .25s}
+  .box svg{opacity:0;transition:opacity .3s .4s}
+  .screen.on .box{background:var(--gold)}
+  .screen.on .box svg{opacity:1}
+  .pads{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pad{padding:14px 12px;background:var(--black-2);box-shadow:inset 0 0 0 1px var(--black-3);display:grid;gap:4px;
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+  .pad b{font-family:var(--num);font-size:.8rem;letter-spacing:.12em;color:var(--white)}
+  .pad span{font-size:.82rem;color:var(--fog)}
+  .pad.pick{box-shadow:inset 0 0 0 1.5px var(--gold),0 0 24px var(--gold-dim);background:rgba(201,162,39,.08)}
+  .pad.pick b{color:var(--gold-2)}
+  .small{font-size:.8rem;color:var(--fog);margin:12px 0 0}
+  .why{list-style:none;margin:0;padding:0}
+  .why li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--black-3);font-size:.95rem}
+  .why li:last-child{border:0}
+  .why em{font-style:normal;font-family:var(--num);font-size:.7rem;color:var(--gold);padding-top:3px}
+  .drop{text-align:center;padding:10px 0 6px}
+  .drop .hex{width:96px;height:96px;margin:0 auto 18px;display:grid;place-items:center;background:var(--gold);color:var(--black);font-family:var(--num);font-weight:900;font-size:1.3rem;letter-spacing:.06em;
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 40px var(--gold-dim);animation:pulse 2s ease-in-out infinite}
+  .drop h4{margin-bottom:8px}
+  .drop p{margin:0;color:var(--fog);font-size:.92rem}
+
+  /* finale */
+  .finale{position:relative;overflow:hidden;background:var(--black);border-block:1px solid var(--line);padding-block:clamp(80px,10vw,140px);text-align:center}
+  .finale::before{content:"";position:absolute;inset:-40% -10% auto;height:100%;background:radial-gradient(closest-side,rgba(201,162,39,.18),transparent);pointer-events:none}
+  .finale h2{font-size:clamp(1.8rem,5vw,3.6rem);letter-spacing:.05em;line-height:1.08;margin:16px 0 18px;position:relative}
+  .finale h2 em{font-style:normal;color:var(--gold);text-shadow:0 0 26px var(--gold-dim)}
+  .finale p{max-width:48ch;margin:0 auto 34px;color:var(--fog);font-weight:300;font-size:1.15rem;position:relative}
+  .finale .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+  .finale .fine{margin-top:44px;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,244,236,.4);position:relative}
+
+  footer{padding:28px 0;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,244,236,.4)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{text-decoration:none;color:var(--fog)}
+
+  @media (max-width:900px){
+    .links{display:none}
+    nav .btn{margin-left:auto}
+    .scrolly{grid-template-columns:1fr;gap:0}
+    .deckwrap{height:auto;padding:14px 0 18px;z-index:5;background:linear-gradient(var(--black-2) 88%,transparent)}
+    .logo .name small{white-space:nowrap;letter-spacing:.18em}
+    .logo .eq{display:none}
+    .deck{padding:14px}
+    .deck-head{margin-bottom:12px}
+    .meter{margin-bottom:12px}
+    .screen{height:196px;overflow:hidden}
+    .screen h4{margin-bottom:10px;font-size:.82rem}
+    .deck .why li{padding:7px 0;font-size:.88rem}
+    .deck .why li:nth-child(n+4){display:none}
+    .field{margin-bottom:6px}
+    .field div{min-height:34px;padding:7px 10px;font-size:.88rem}
+    .pad{padding:9px 10px}
+    .pad span{font-size:.76rem}
+    .small{margin-top:8px;font-size:.74rem}
+    .drop .hex{width:64px;height:64px;font-size:1rem;margin-bottom:12px}
+    .steps{padding:6vh 0 30vh}
+    .step{min-height:70vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,::before,::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#drop">Skip to the join button</a>
+<div id="playhead" aria-hidden="true"><i></i><b></b></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Justin Murta for Governor, home">
+      <span class="mark" aria-hidden="true">JM</span>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="name">Murta<small>for Governor · 2028</small></span>
+    </a>
+    <div class="links">
+      <a href="/#about">Justin</a>
+      <a href="/#set">The Set</a>
+      <a href="/#join">Get on the Stage</a>
+    </div>
+    <a class="btn sm" href="https://donate.lp.org/?Source=LPwebsite&amp;mode=UMP&amp;state=WA" target="_blank" rel="noopener">Join LPWA</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Bonus track · Libertarian Party of Washington</p>
+    <h1>Get on<br>the <em>guest list.</em></h1>
+    <p class="lead">Justin's on the ballot because Libertarians put him there. Becoming one takes about five minutes and one form. Scroll through the set and you'll know every step before you click.</p>
+    <div class="row">
+      <a class="btn" href="#set">Play the set</a>
+      <a class="btn ghost" href="https://donate.lp.org/?Source=LPwebsite&amp;mode=UMP&amp;state=WA" target="_blank" rel="noopener">Skip to join</a>
+    </div>
+    <div class="stats" aria-label="At a glance">
+      <div class="stat"><b>01</b><span>Form</span></div>
+      <div class="stat"><b>04</b><span>Steps</span></div>
+      <div class="stat"><b>~05</b><span>Minutes</span></div>
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true">Drop the needle ↓</div>
+</header>
+
+<section class="setlist" id="set">
+  <div class="wrap">
+    <div class="track"><span class="no">TRK 00–05</span><h2 class="title">The Membership Set</h2><span class="dur">05:00</span></div>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main class="scrolly wrap">
+  <div class="deckwrap" aria-hidden="true">
+    <div class="deck">
+      <div class="deck-head">
+        <span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="lbl" id="deckLbl">Intro</span>
+        <span class="bpm" id="deckTrk">TRK 00</span>
+      </div>
+      <div class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="screen on" data-s="0">
+        <h4>Why members matter</h4>
+        <ul class="why">
+          <li><em>01</em>Members fund ballot access, the reason Justin's name is on yours.</li>
+          <li><em>02</em>Members vote on party officers, platform and nominees.</li>
+          <li><em>03</em>Members power county organizing across all 39 counties.</li>
+          <li><em>04</em>Members get the tour schedule first.</li>
+        </ul>
+      </div>
+
+      <div class="screen" data-s="1">
+        <h4>Join the Party</h4>
+        <div class="field"><span>State</span><div class="hot">Washington <span class="chip">Locked in</span></div></div>
+        <div class="field"><span>You're joining</span><div>Libertarian Party + LPWA</div></div>
+        <div class="field"><span>Secure form at</span><div>donate.lp.org</div></div>
+      </div>
+
+      <div class="screen" data-s="2">
+        <h4>About you</h4>
+        <div class="field"><span>Name</span><div class="hot caret">Your name</div></div>
+        <div class="field"><span>Email</span><div>you@example.com</div></div>
+        <div class="field"><span>Mailing address</span><div>Puts you in your county</div></div>
+      </div>
+
+      <div class="screen" data-s="3">
+        <h4>The pledge</h4>
+        <div class="check">
+          <div class="box"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7.5l3 3 7-7" stroke="#070709" stroke-width="2.2" fill="none"/></svg></div>
+          <div>I oppose the initiation of force to achieve political or social goals.</div>
+        </div>
+        <p class="small">Paraphrased. The form shows the exact wording.</p>
+      </div>
+
+      <div class="screen" data-s="4">
+        <h4>Pick your dues</h4>
+        <div class="pads">
+          <div class="pad pick"><b>Annual</b><span>The standard</span></div>
+          <div class="pad"><b>Monthly</b><span>Spread it out</span></div>
+          <div class="pad"><b>Sustaining</b><span>Turn it up</span></div>
+          <div class="pad"><b>Life</b><span>Never renew</span></div>
+        </div>
+        <p class="small">Current options and amounts are on the form.</p>
+      </div>
+
+      <div class="screen" data-s="5">
+        <div class="drop">
+          <div class="hex">LP</div>
+          <h4>You're on the list</h4>
+          <p>Check your inbox, then find your crew.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <section class="step" data-step="0">
+      <div class="track"><span class="no">TRK 00</span><span class="dur">Intro</span></div>
+      <div class="n">00</div>
+      <h3>Energy creates movement. Members make it last.</h3>
+      <p>Washington has no party registration, so you never declare a party to vote. <strong>Membership is how you actually join</strong>: you fund the ballot line, get a vote inside the party, and plug into the people organizing your county.</p>
+      <span class="note">Not required to vote for Justin</span>
+    </section>
+
+    <section class="step" data-step="1">
+      <div class="track"><span class="no">TRK 01</span><span class="dur">00:30</span></div>
+      <div class="n">01</div>
+      <h3>Hit “Join the Party.”</h3>
+      <p>The button takes you to the Libertarian Party's official signup form with <strong>Washington already selected</strong>.</p>
+      <ul>
+        <li>One form covers both the national party and the LPWA.</li>
+        <li>No second signup, no separate state form.</li>
+      </ul>
+      <span class="note">Secure form · donate.lp.org</span>
+    </section>
+
+    <section class="step" data-step="2">
+      <div class="track"><span class="no">TRK 02</span><span class="dur">01:30</span></div>
+      <div class="n">02</div>
+      <h3>Tell them who you are.</h3>
+      <p>Name, email and mailing address. Your address places you in your county and district, so local Libertarians can find you when there's work to do.</p>
+      <ul>
+        <li>This is party membership, not voter registration.</li>
+        <li>Nothing about your ballot changes.</li>
+      </ul>
+      <a class="btn ghost sm" href="https://voter.votewa.gov" target="_blank" rel="noopener" style="align-self:flex-start">Check my voter registration</a>
+    </section>
+
+    <section class="step" data-step="3">
+      <div class="track"><span class="no">TRK 03</span><span class="dur">00:15</span></div>
+      <div class="n">03</div>
+      <h3>Check one box.</h3>
+      <p>Members certify that they oppose initiating force to achieve political or social goals. <strong>That's the whole creed.</strong></p>
+      <p>Leave people alone. Everything else, you're free to argue about. Most of us do.</p>
+    </section>
+
+    <section class="step" data-step="4">
+      <div class="track"><span class="no">TRK 04</span><span class="dur">01:00</span></div>
+      <div class="n">04</div>
+      <h3>Choose your dues.</h3>
+      <p>The party takes no tax money. Dues pay for ballot access, candidate support and the paperwork that keeps a third party on the ballot.</p>
+      <ul>
+        <li>Pay yearly or monthly.</li>
+        <li>Every level makes you a full member.</li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="5">
+      <div class="track"><span class="no">TRK 05</span><span class="dur">Encore</span></div>
+      <div class="n">05</div>
+      <h3>You're in. Bring the energy.</h3>
+      <p>Watch for your confirmation email. Then get loud:</p>
+      <ul>
+        <li>Join the LPWA Discord and find your county.</li>
+        <li>Join Justin's crew and get on the 39 County Tour.</li>
+        <li>Tell one friend. Then another.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<section class="finale" id="drop">
+  <div class="wrap">
+    <p class="kicker">The drop</p>
+    <h2>Five minutes.<br><em>One form.</em></h2>
+    <p>Join the Libertarian Party of Washington and help keep a real choice on the ballot in 2028.</p>
+    <div class="row">
+      <a class="btn big" href="https://donate.lp.org/?Source=LPwebsite&amp;mode=UMP&amp;state=WA" target="_blank" rel="noopener">Join the Party →</a>
+      <a class="btn ghost" href="https://discord.com/invite/fCzHyXxCfK" target="_blank" rel="noopener">LPWA Discord</a>
+      <a class="btn ghost" href="/#join">Join the crew</a>
+    </div>
+    <p class="fine">Membership is processed by the Libertarian National Committee for the Libertarian Party of Washington.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Justin Murta · Libertarian for Governor of Washington · 2028</span>
+    <a href="/">← Back to the main stage</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const steps=[...document.querySelectorAll('.step')];
+  const screens=[...document.querySelectorAll('.screen')];
+  const meter=[...document.querySelectorAll('#meter i')];
+  const lbl=document.getElementById('deckLbl'), trk=document.getElementById('deckTrk');
+  const names=['Intro','Join the Party','About you','The pledge','Your dues','Encore'];
+  let cur=-1;
+  function show(i){
+    if(i===cur) return; cur=i;
+    steps.forEach((s,k)=>s.classList.toggle('on',k===i));
+    screens.forEach((s,k)=>s.classList.toggle('on',k===i));
+    meter.forEach((m,k)=>m.classList.toggle('lit',k<=i));
+    lbl.textContent=names[i]; trk.textContent='TRK 0'+i;
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) show(+e.target.dataset.step)}),{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(s=>io.observe(s)); show(0);
+
+  const ph=document.querySelector('#playhead i'), dot=document.querySelector('#playhead b');
+  function tick(){const h=document.documentElement;const p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100;ph.style.width=p+'%';dot.style.left=p+'%'}
+  addEventListener('scroll',tick,{passive:true}); tick();
+})();
+</script>
+</body>
+</html>
