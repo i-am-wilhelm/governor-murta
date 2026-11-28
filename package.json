@@ -1,0 +1,14 @@
+{
+  "name": "murta-for-governor",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "deploy": "npm run build && backgold deploy --no-build --promote"
+  },
+  "devDependencies": {
+    "@backgold/cli": "0.1.0"
+  }
+}

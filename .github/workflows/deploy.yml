@@ -1,0 +1,36 @@
+name: Deploy to BackGold
+
+# Every push to main builds the site and deploys it live.
+# Needs one repository secret: BACKGOLD_DEPLOY_TOKEN (starts with bg_deploy_).
+# Optional repository variable: SITE_URL (defaults to https://backgold.com).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.BACKGOLD_DEPLOY_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - name: Deploy
+        if: env.HAS_TOKEN == 'true'
+        run: npx backgold deploy --no-build --promote
+        env:
+          BACKGOLD_DEPLOY_TOKEN: ${{ secrets.BACKGOLD_DEPLOY_TOKEN }}
+      - name: Skip deploy (no token yet)
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::BACKGOLD_DEPLOY_TOKEN secret is not set, so the site was built but not deployed."
