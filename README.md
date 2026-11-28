@@ -30,7 +30,7 @@ Edit files in `public/`, never in `dist/` (it is rebuilt every time).
 ## Site address
 
 The canonical link, share-card URLs, robots.txt and sitemap use `SITE_URL`,
-which defaults to `https://backgold.com`. If the site ends up on a different
+which defaults to `https://governormurta.com`. If the site ends up on a different
 address, set it when building (`SITE_URL=https://example.com npm run build`)
 and in GitHub under **Settings → Secrets and variables → Actions → Variables**.
 

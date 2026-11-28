@@ -10,7 +10,7 @@ import { join, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const SITE_URL = (process.env.SITE_URL || "https://backgold.com").replace(/\/+$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://governormurta.com").replace(/\/+$/, "");
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const TEXT = new Set([".html", ".txt", ".xml", ".svg", ".json", ".webmanifest"]);
 

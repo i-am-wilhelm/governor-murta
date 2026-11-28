@@ -2,7 +2,7 @@ name: Deploy to BackGold
 
 # Every push to main builds the site and deploys it live.
 # Needs one repository secret: BACKGOLD_DEPLOY_TOKEN (starts with bg_deploy_).
-# Optional repository variable: SITE_URL (defaults to https://backgold.com).
+# Optional repository variable: SITE_URL (defaults to https://governormurta.com).
 on:
   push:
     branches: [main]
