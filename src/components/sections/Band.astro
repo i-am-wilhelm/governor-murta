@@ -2,7 +2,10 @@
 // The band every section sits in: the same classes and data attributes
 // @backgold/astro's DefaultSection emits, so src/styles/site.css styles a
 // section of yours and a block type BackGold adds later the same way.
+// The `id` is the section's anchor (src/lib/murta.ts, `anchorOf`), so the
+// menus' `/#about` and the old site's shared links land on it.
 import type { Section } from '@backgold/content'
+import { anchorOf } from '../../lib/murta'
 
 interface Props {
   section: Section
