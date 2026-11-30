@@ -1,0 +1,29 @@
+---
+// A section's head as a track on the setlist: "TRK 01", the heading, the
+// duration, and the deco rule under them. The number and duration come from
+// the section's kicker, written "TRK 01 · 03:39" (src/lib/murta.ts, trackOf).
+// Draws nothing when the section has neither a kicker nor a heading.
+import { trackOf } from '../../lib/murta'
+import { text } from '../../lib/format'
+
+interface Props {
+  kicker: unknown
+  heading: unknown
+  level?: 2 | 3
+}
+
+const { kicker, heading, level = 2 } = Astro.props
+const { no, dur } = trackOf(kicker)
+const title = text(heading)
+const Heading = level === 2 ? 'h2' : 'h3'
+---
+{(no || title) && (
+  <>
+    <div class="track">
+      {no && <span class="no">{no}</span>}
+      {title && <Heading class="title">{title}</Heading>}
+      {dur && <span class="dur">{dur}</span>}
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+  </>
+)}

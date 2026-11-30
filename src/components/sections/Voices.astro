@@ -1,0 +1,79 @@
+---
+// Issues, Drawer layout: VOICES OF WASHINGTON, and the drawer under the
+// stage (the Pit). Two panels: the first row is the hotline and the second
+// the Pit (BackGold's icon list has no phone or pads, so a row's Icon only
+// overrides the order when it is set to one of those words):
+//   hotline       : the row's Title is the small label, the
+//                 number is the details entry's Hotline (drawn as a link that
+//                 calls it), Includes are the numbered steps, Note is the
+//                 consent line.
+//   the Pit        Body is the paragraph, the key caps are drawn,
+//                 Includes are the bullets, Note is the button's words.
+// A third row or later is drawn as a plain panel. The Pit itself (the
+// sampler) is src/components/murta/ThePit.astro, drawn once when a Pit
+// row is on the page; public/pit.js runs it.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import TrackHead from '../murta/TrackHead.astro'
+import ThePit from '../murta/ThePit.astro'
+import { rows } from '../../lib/section'
+import { text } from '../../lib/format'
+import { detailsFor, linesOf } from '../../lib/murta'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const details = await detailsFor(Astro.locals)
+const ORDER = ['phone', 'pads']
+const items = rows(section).map((r, k) => ({
+  icon: ((text(r.icon) ?? '').toLowerCase().match(/^(phone|pads)$/)?.[0] ?? ORDER[k] ?? ''),
+  title: text(r.title),
+  body: r.body,
+  includes: linesOf(r.includes),
+  note: text(r.note),
+}))
+const hasPit = items.some((i) => i.icon === 'pads')
+const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8']
+---
+<Band section={section} class="voices-section">
+  <TrackHead kicker={section.copy.kicker} heading={section.copy.heading} />
+  <Prose value={section.copy.lead} class="lead" />
+  {items.length > 0 && (
+    <div class="voices">
+      {items.map((i) =>
+        i.icon === 'phone' ? (
+          <div class="hotline">
+            {i.title && <span class="eyebrow">{i.title}</span>}
+            {details.hotline && (details.hotlineHref ? <a class="num" href={details.hotlineHref}>{details.hotline}</a> : <span class="num">{details.hotline}</span>)}
+            <Prose value={i.body} />
+            {i.includes.length > 0 && <ol>{i.includes.map((line) => <li>{line}</li>)}</ol>}
+            {i.note && <span class="consent">{i.note}</span>}
+          </div>
+        ) : i.icon === 'pads' ? (
+          <div class="pitcta">
+            {i.title && <span class="eyebrow">{i.title}</span>}
+            <Prose value={i.body} />
+            <div class="keys" aria-label="Keys">
+              {KEYS.map((k) => <kbd data-k={k}>{k}</kbd>)}
+              <kbd class="wide" data-k="space">Space</kbd><kbd data-k="shift">Shift</kbd>
+            </div>
+            {i.includes.length > 0 && <ul>{i.includes.map((line) => <li>{line}</li>)}</ul>}
+            <button class="btn" type="button" data-pit-open>{i.note ?? 'Open the Pit'}</button>
+          </div>
+        ) : (
+          <div class="pitcta">
+            {i.title && <h3>{i.title}</h3>}
+            <Prose value={i.body} />
+            {i.includes.length > 0 && <ul>{i.includes.map((line) => <li>{line}</li>)}</ul>}
+            {i.note && <span class="consent">{i.note}</span>}
+          </div>
+        ),
+      )}
+    </div>
+  )}
+  {hasPit && <ThePit />}
+</Band>

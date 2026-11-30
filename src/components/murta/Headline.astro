@@ -1,0 +1,24 @@
+---
+// A headline with its `*gold words*` drawn as <em>. With `scramble`, each
+// word carries data-scramble, and public/stage.js shuffles it into place when
+// the house lights come up.
+import { emphasis } from '../../lib/murta'
+
+interface Props {
+  value: string
+  scramble?: boolean
+}
+
+const { value, scramble = false } = Astro.props
+const parts = emphasis(value)
+const words = (s: string) => s.split(/(\s+)/).filter((w) => w !== '')
+---
+{parts.map((part) =>
+  part.em ? (
+    <em data-scramble={scramble ? '' : undefined}>{part.text.trim()}</em>
+  ) : scramble ? (
+    words(part.text).map((w) => (/^\s+$/.test(w) ? ' ' : <span data-scramble>{w}</span>))
+  ) : (
+    part.text
+  ),
+)}

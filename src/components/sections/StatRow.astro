@@ -1,0 +1,27 @@
+---
+// Stat cards, Row layout: gold-edged tiles in a row ("01 · Form",
+// "04 · Steps", "~05 · Minutes"), as under the /join page's headline.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import { rows } from '../../lib/section'
+import { literalStat, text } from '../../lib/format'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const heading = text(section.copy.heading)
+const stats = rows(section)
+  .map((r) => ({ value: literalStat(r.value), label: text(r.label), note: text(r.note) }))
+  .filter((s) => s.value !== null)
+---
+{stats.length > 0 && (
+  <Band section={section} class="stat-row">
+    {heading && <h2 class="visually-hidden">{heading}</h2>}
+    <div class="stats">
+      {stats.map((s) => <div class="stat"><b>{s.value}</b>{s.label && <span>{s.label}</span>}</div>)}
+    </div>
+  </Band>
+)}

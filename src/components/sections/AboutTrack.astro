@@ -1,0 +1,23 @@
+---
+// About, Letter layout: a track opening a band. "TRK 01 · 03:39" and the
+// heading as a setlist line, the deco rule, then the story as the large lead.
+// Owners follow it with the bio trio (Issues · Rows), the figures
+// (Stat cards · Wall) and the record (About · Books) on the same band, and
+// the four read as one track.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import TrackHead from '../murta/TrackHead.astro'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+---
+<Band section={section} class="about-track">
+  <div class="fan tr" aria-hidden="true"></div>
+  <TrackHead kicker={section.copy.kicker} heading={section.copy.heading} />
+  <Prose value={section.copy.body} class="lead" />
+</Band>

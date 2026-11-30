@@ -1,0 +1,32 @@
+---
+// Call to action, Banner layout: THE DROP. A centered finale under a gold
+// glow: the Eyebrow, a big heading with its `*gold words*`, the Body (a
+// second paragraph is drawn as the fine print), and the two buttons, the
+// first big and pulsing.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import Headline from '../murta/Headline.astro'
+import { links } from '../../lib/section'
+import { text } from '../../lib/format'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const eyebrow = text(section.copy.eyebrow)
+const heading = text(section.copy.heading)
+const buttons = links(section)
+---
+<Band section={section} class="finale">
+  {eyebrow && <p class="kicker">{eyebrow}</p>}
+  {heading && <h2><Headline value={heading} /></h2>}
+  <Prose value={section.copy.body} class="finale-body" />
+  {buttons.length > 0 && (
+    <div class="row">
+      {buttons.map((b, i) => <a class:list={['btn', i === 0 ? 'big' : 'ghost']} href={b.href} rel={b.rel}>{b.label}</a>)}
+    </div>
+  )}
+</Band>

@@ -1,0 +1,117 @@
+---
+// Issues, Steps layout: THE MEMBERSHIP SET on /join. A scrollytelling walk:
+// the steps scroll on the right while a sticky deck on the left shows a
+// drawn mock of that step of the party's form, and a six-light meter fills.
+// public/join.js lights the step in the middle of the screen.
+//
+// Each row: Title, Body (bold and links allowed; a link on a line of its
+// own is drawn as a button), Includes as bullets, Note as the gold line.
+// The step's track line ("TRK 01") is numbered from 00. The row's Icon
+// picks the deck screen: intro, join, about, pledge, dues, encore; with no
+// Icon a step shows the screen in its position.
+//
+// The deck is an illustration of the form, so its words are part of the
+// drawing and live here, not in BackGold.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import TrackHead from '../murta/TrackHead.astro'
+import { rows } from '../../lib/section'
+import { text } from '../../lib/format'
+import { linesOf } from '../../lib/murta'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const SCREENS = ['intro', 'join', 'about', 'pledge', 'dues', 'encore'] as const
+const NAMES: Record<string, string> = { intro: 'Intro', join: 'Join the Party', about: 'About you', pledge: 'The pledge', dues: 'Your dues', encore: 'Encore' }
+
+const { section } = Astro.props
+const steps = rows(section)
+  .filter((r) => text(r.title) || text(r.body))
+  .map((r, k) => {
+    const icon = (text(r.icon) ?? '').toLowerCase()
+    const screen = (SCREENS as readonly string[]).includes(icon) ? icon : SCREENS[Math.min(k, SCREENS.length - 1)]!
+    return { title: text(r.title), body: r.body, includes: linesOf(r.includes), note: text(r.note), screen }
+  })
+---
+<Band section={section} class="membership-set">
+  <TrackHead kicker={section.copy.kicker} heading={section.copy.heading} />
+  <Prose value={section.copy.lead} class="lead" />
+  {steps.length > 0 && (
+    <div class="scrolly" data-scrolly>
+      <div class="deckwrap" aria-hidden="true">
+        <div class="deck">
+          <div class="deck-head">
+            <span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="lbl" data-deck-label>{NAMES[steps[0]!.screen]}</span>
+            <span class="bpm" data-deck-track>TRK 00</span>
+          </div>
+          <div class="meter" data-meter>{steps.map(() => <i></i>)}</div>
+
+          <div class="screen" data-screen="intro">
+            <h4>Why members matter</h4>
+            <ul class="why">
+              <li><em>01</em>Members fund ballot access, the reason Justin's name is on yours.</li>
+              <li><em>02</em>Members vote on party officers, platform and nominees.</li>
+              <li><em>03</em>Members power county organizing across all 39 counties.</li>
+              <li><em>04</em>Members get the tour schedule first.</li>
+            </ul>
+          </div>
+          <div class="screen" data-screen="join">
+            <h4>Join the Party</h4>
+            <div class="field"><span>State</span><div class="hot">Washington <span class="chip">Locked in</span></div></div>
+            <div class="field"><span>You're joining</span><div>Libertarian Party + LPWA</div></div>
+            <div class="field"><span>Secure form at</span><div>donate.lp.org</div></div>
+          </div>
+          <div class="screen" data-screen="about">
+            <h4>About you</h4>
+            <div class="field"><span>Name</span><div class="hot caret">Your name</div></div>
+            <div class="field"><span>Email</span><div>you@example.com</div></div>
+            <div class="field"><span>Mailing address</span><div>Puts you in your county</div></div>
+          </div>
+          <div class="screen" data-screen="pledge">
+            <h4>The pledge</h4>
+            <div class="check">
+              <div class="box"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7.5l3 3 7-7" stroke="#070709" stroke-width="2.2" fill="none" /></svg></div>
+              <div>I oppose the initiation of force to achieve political or social goals.</div>
+            </div>
+            <p class="small">Paraphrased. The form shows the exact wording.</p>
+          </div>
+          <div class="screen" data-screen="dues">
+            <h4>Pick your dues</h4>
+            <div class="pads">
+              <div class="pad pick"><b>Annual</b><span>The standard</span></div>
+              <div class="pad"><b>Monthly</b><span>Spread it out</span></div>
+              <div class="pad"><b>Sustaining</b><span>Turn it up</span></div>
+              <div class="pad"><b>Life</b><span>Never renew</span></div>
+            </div>
+            <p class="small">Current options and amounts are on the form.</p>
+          </div>
+          <div class="screen" data-screen="encore">
+            <div class="drop">
+              <div class="hex">LP</div>
+              <h4>You're on the list</h4>
+              <p>Check your inbox, then find your crew.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        {steps.map((s, k) => (
+          <section class="step" data-step={k} data-screen-name={s.screen} data-label={NAMES[s.screen]}>
+            <div class="track"><span class="no">TRK {String(k).padStart(2, '0')}</span></div>
+            <div class="n">{String(k).padStart(2, '0')}</div>
+            {s.title && <h3>{s.title}</h3>}
+            <Prose value={s.body} class="step-body" />
+            {s.includes.length > 0 && <ul>{s.includes.map((l) => <li>{l}</li>)}</ul>}
+            {s.note && <span class="note">{s.note}</span>}
+          </section>
+        ))}
+      </div>
+    </div>
+  )}
+</Band>

@@ -1,0 +1,39 @@
+---
+// Issues, Numbered layout: GET ON THE STAGE. Steps as cut-corner panels
+// with a big gold number (01, 02, …): Title, Body, Includes as bullets, and
+// Note as the gold side-ruled line. Links written in a step's Body are drawn
+// as ghost buttons ("Check my registration"). The sign-up form follows as
+// its own Form section; the page's "crew" anchor lands on it.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import TrackHead from '../murta/TrackHead.astro'
+import { rows } from '../../lib/section'
+import { text } from '../../lib/format'
+import { linesOf } from '../../lib/murta'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const steps = rows(section).filter((r) => text(r.title) || text(r.body))
+---
+<Band section={section} class="stage-steps">
+  <TrackHead kicker={section.copy.kicker} heading={section.copy.heading} />
+  <Prose value={section.copy.lead} class="lead" />
+  {steps.length > 0 && (
+    <div class="steps" style={`--n:${steps.length}`}>
+      {steps.map((r, k) => (
+        <div class="step">
+          <span class="n">{String(k + 1).padStart(2, '0')}</span>
+          {text(r.title) && <h3>{text(r.title)}</h3>}
+          <Prose value={r.body} class="step-body" />
+          {linesOf(r.includes).length > 0 && <ul>{linesOf(r.includes).map((l) => <li>{l}</li>)}</ul>}
+          {text(r.note) && <span class="note">{text(r.note)}</span>}
+        </div>
+      ))}
+    </div>
+  )}
+</Band>

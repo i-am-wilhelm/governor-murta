@@ -1,6 +1,0 @@
-{
-  "name": "murta-for-governor",
-  "main": "index.js",
-  "compatibility_date": "2026-11-01",
-  "assets": { "directory": "../client", "binding": "ASSETS" }
-}
