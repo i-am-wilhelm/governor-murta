@@ -6,6 +6,7 @@
 //                 name, email, hotline, footer blurb, the hero's figures,
 //                 the tour's lead and the footer's liner notes
 //   counties      one entry a county; Status "Played" or "Up next"
+//   record        one entry a line of The Record: Year, Detail, Order
 // Each is read once a request, however many sections ask (see `once`).
 //
 // Conventions an owner writes in BackGold, all documented in the README:
@@ -125,6 +126,28 @@ export function countiesFor(locals: App.Locals): Promise<County[]> {
         }
       })
       .sort((a, b) => a.name.localeCompare(b.name))
+  })
+}
+
+export interface RecordLine {
+  year: string | null
+  label: string
+  detail: string | null
+}
+
+/** The Record's lines, by their Order field (lowest first), then by year. */
+export function recordFor(locals: App.Locals): Promise<RecordLine[]> {
+  return once(locals, 'record', async () => {
+    const entries = await entriesOf(locals, 'record')
+    return entries
+      .map((e) => ({
+        order: Number.parseFloat(text(e.fields?.order) ?? '') ,
+        year: text(e.fields?.year),
+        label: e.title.trim(),
+        detail: text(e.fields?.detail),
+      }))
+      .sort((a, b) => (Number.isFinite(a.order) ? a.order : 1e9) - (Number.isFinite(b.order) ? b.order : 1e9) || (a.year ?? '').localeCompare(b.year ?? ''))
+      .map(({ year, label, detail }) => ({ year, label, detail }))
   })
 }
 

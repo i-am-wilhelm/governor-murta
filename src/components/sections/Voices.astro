@@ -1,14 +1,16 @@
 ---
 // Issues, Drawer layout: VOICES OF WASHINGTON, and the drawer under the
-// stage (the Pit). Two panels, keyed to each row's Icon:
-//   icon "phone"  the hotline: the row's Title is the small label, the
+// stage (the Pit). Two panels: the first row is the hotline and the second
+// the Pit (BackGold's icon list has no phone or pads, so a row's Icon only
+// overrides the order when it is set to one of those words):
+//   hotline       : the row's Title is the small label, the
 //                 number is the details entry's Hotline (drawn as a link that
 //                 calls it), Includes are the numbered steps, Note is the
 //                 consent line.
-//   icon "pads"   the Pit: Body is the paragraph, the key caps are drawn,
+//   the Pit        Body is the paragraph, the key caps are drawn,
 //                 Includes are the bullets, Note is the button's words.
-// A row with any other icon is drawn as a plain panel. The Pit itself (the
-// sampler) is src/components/murta/ThePit.astro, drawn once when a "pads"
+// A third row or later is drawn as a plain panel. The Pit itself (the
+// sampler) is src/components/murta/ThePit.astro, drawn once when a Pit
 // row is on the page; public/pit.js runs it.
 import type { Section } from '@backgold/content'
 import Band from './Band.astro'
@@ -26,8 +28,9 @@ interface Props {
 
 const { section } = Astro.props
 const details = await detailsFor(Astro.locals)
-const items = rows(section).map((r) => ({
-  icon: (text(r.icon) ?? '').toLowerCase(),
+const ORDER = ['phone', 'pads']
+const items = rows(section).map((r, k) => ({
+  icon: ((text(r.icon) ?? '').toLowerCase().match(/^(phone|pads)$/)?.[0] ?? ORDER[k] ?? ''),
   title: text(r.title),
   body: r.body,
   includes: linesOf(r.includes),

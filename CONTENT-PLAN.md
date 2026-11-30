@@ -55,6 +55,20 @@ that no page section carries.
 | Tour lead | `tour_lead` | Long text | The paragraph beside the county counter |
 | Liner notes | `liner_notes` | List | The footer's hidden track. Leave it empty and the hidden-track button goes away |
 
+### Record `[record]`
+
+Not routable. One entry a line of The Record (the timeline under the bio).
+A section's own list holds 12 lines of 200 characters at most, and the
+Record has 13, some longer, so it lives here instead.
+
+| Field label | Key | Kind | Note for the owner |
+| --- | --- | --- | --- |
+| Year | `year` | Short text | As printed: `1996 – 2004`, `1990s` |
+| Detail | `detail` | Long text | The line under the title |
+| Order | `order` | Short text | A number. Lower comes first |
+
+The entry's title is the line's title ("The Rebelz").
+
 ### Counties `[counties]`
 
 Not routable. One entry a county. Marking a county played is an edit here.
@@ -193,7 +207,9 @@ Heading: `Justin by the numbers` (read aloud, not shown).
 Heading: `The Record` · Role: `Liner notes · public record`
 Quote: `Every crowd tells you what it needs if you shut up long enough to hear it. Olympia stopped listening a long time ago.` · Quote source: leave empty.
 
-Credentials, in this order (Kind: leave empty):
+The timeline itself is the **Record** type's entries (section 1), entered
+in this order with Order 1 to 13. The section's own Credentials list stays
+empty:
 
 | Year | Label | Detail |
 | --- | --- | --- |
@@ -249,15 +265,16 @@ Lead: `Four things a Libertarian governor will say in every county. The full pla
 | 4 | Your home | Build, baby, build | Washington is short hundreds of thousands of homes, and the state wrote most of the rules that keep them from being built. Justin wants them built. |
 
 **10. Issues · Layout Drawer · Band Plain**: Voices of Washington and the
-Pit. The **Icon** decides which panel a row is.
+Pit. The first row is the hotline and the second the Pit. BackGold's icon
+list has no phone or pads, so leave Icon empty.
 
 Kicker: `TRK 05 · Open mic` · Heading: `Voices of Washington`
 Lead: `Leave Justin a message. Say your county and say your piece. The messages become the raw material of the campaign's music, and the best of them end up in the track.`
 
 | # | Icon | Title | Body | Includes (one line each) | Note |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `phone` | The hotline | (empty; the number is the details entry's Hotline) | Call. Justin's voice answers and asks for your county. · Say what you want the next governor to hear. Thirty seconds is plenty. · Your message lands on the campaign's desk. The ones that make the cut get played, sampled, and credited. | By leaving a message you agree the campaign may use your voice in campaign media |
-| 2 | `pads` | (empty) | Under this stage there's a sampler. Eight pads, a beat, a mixer, and a master chain. Load any voicemail onto a pad and play it in time with the beat. Everything is built in the browser; nothing is uploaded until you say so. | Keys 1 to 8 hit the pads. Space runs the beat. Shift flips a hit in reverse. · Plug in a pad controller and it just works. · Record a take and hand it to the campaign. | Open the Pit |
+| 1 | (empty) | The hotline | (empty; the number is the details entry's Hotline) | Call. Justin's voice answers and asks for your county. · Say what you want the next governor to hear. Thirty seconds is plenty. · Your message lands on the campaign's desk. The ones that make the cut get played, sampled, and credited. | By leaving a message you agree the campaign may use your voice in campaign media |
+| 2 | (empty) | The Pit | Under this stage there's a sampler. Eight pads, a beat, a mixer, and a master chain. Load any voicemail onto a pad and play it in time with the beat. Everything is built in the browser; nothing is uploaded until you say so. | Keys 1 to 8 hit the pads. Space runs the beat. Shift flips a hit in reverse. · Plug in a pad controller and it just works. · Record a take and hand it to the campaign. | Open the Pit |
 
 **11. Issues · Layout Numbered · Band Panel**: Get on the Stage.
 
