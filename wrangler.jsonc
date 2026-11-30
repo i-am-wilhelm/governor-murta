@@ -1,0 +1,24 @@
+// The Worker BackGold runs for governormurta.com. BackGold hosting sets every
+// BACKGOLD_* value itself and binds no KV, so neither is here. Locally the
+// site reads BackGold with the publishable key in .dev.vars (README, "Work on
+// it locally").
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "murta-for-governor",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-10-04",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist"
+  },
+  "vars": {
+    // The site's public address: canonical links, the sitemap, feeds.
+    "SITE_URL": "https://governormurta.com",
+    // Where /donate goes: BackGold's donate page on its own address.
+    "GIVE_ORIGIN": "https://give.governormurta.com"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,37 @@
+---
+// Hero, Statement layout: the /join page's opening. A kicker, a big headline
+// with its `*gold words*`, the line under it, two buttons, and a glow rising
+// from the floor. The cue under it ("Drop the needle") is part of the
+// drawing.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import Headline from '../murta/Headline.astro'
+import { links } from '../../lib/section'
+import { text } from '../../lib/format'
+
+interface Props {
+  section: Section
+  variant?: string
+  level?: 1 | 2
+}
+
+const { section, level = 1 } = Astro.props
+const Heading = level === 1 ? 'h1' : 'h2'
+const kicker = text(section.copy.kicker)
+const headline = text(section.copy.headline)
+const buttons = links(section)
+---
+<Band section={section} class="hero-statement">
+  <div class="wrap">
+    {kicker && <p class="kicker">{kicker}</p>}
+    {headline && <Heading><Headline value={headline} /></Heading>}
+    <Prose value={section.copy.subheadline} class="lead" />
+    {buttons.length > 0 && (
+      <div class="row">
+        {buttons.slice(0, 2).map((b, i) => <a class:list={['btn', i > 0 && 'ghost']} href={b.href} rel={b.rel}>{b.label}</a>)}
+      </div>
+    )}
+  </div>
+  <div class="cue" aria-hidden="true">Drop the needle ↓</div>
+</Band>

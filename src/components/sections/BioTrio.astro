@@ -1,0 +1,36 @@
+---
+// Issues, Rows layout: the bio trio. Three (or more) cut-corner cards with a
+// gold bar across the top: each row's Note is the small gold line above
+// ("1996 – 2004 · United States Marine Corps"), its Title the name ("The
+// Marine"), its Body the story, paragraphs kept. A heading and lead are
+// optional: the trio usually sits under "Who is Justin" on the same band.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import TrackHead from '../murta/TrackHead.astro'
+import { rows } from '../../lib/section'
+import { text } from '../../lib/format'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const items = rows(section).filter((r) => text(r.title) || text(r.body))
+---
+<Band section={section} class="bio-trio">
+  <TrackHead kicker={section.copy.kicker} heading={section.copy.heading} />
+  <Prose value={section.copy.lead} class="lead" />
+  {items.length > 0 && (
+    <div class="bio">
+      {items.map((r) => (
+        <article>
+          {text(r.note) && <span class="k">{text(r.note)}</span>}
+          {text(r.title) && <h3>{text(r.title)}</h3>}
+          <Prose value={r.body} />
+        </article>
+      ))}
+    </div>
+  )}
+</Band>

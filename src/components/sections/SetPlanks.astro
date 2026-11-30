@@ -1,0 +1,40 @@
+---
+// Issues, Cards layout: THE SET. Planks in a ruled two-by-two grid, each
+// with a deco fan in its corner: the row's Note is the small line above
+// ("Your paycheck"), then its Title and Body. "TRK 04 · 04 Planks" and the
+// heading head it; the Lead sits under the rule.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import TrackHead from '../murta/TrackHead.astro'
+import { links, rows } from '../../lib/section'
+import { text } from '../../lib/format'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const planks = rows(section).filter((r) => text(r.title) || text(r.body))
+const ctas = links(section)
+---
+<Band section={section} class="set-planks">
+  <div class="fan tr" aria-hidden="true"></div>
+  <TrackHead kicker={section.copy.kicker} heading={section.copy.heading} />
+  <Prose value={section.copy.lead} class="lead" />
+  {planks.length > 0 && (
+    <div class="set">
+      {planks.map((r) => (
+        <article>
+          {text(r.note) && <span class="k">{text(r.note)}</span>}
+          {text(r.title) && <h3>{text(r.title)}</h3>}
+          <Prose value={r.body} />
+        </article>
+      ))}
+    </div>
+  )}
+  {ctas.length > 0 && (
+    <p class="ctas">{ctas.map((l, i) => <a class:list={['btn', i > 0 && 'ghost']} href={l.href} rel={l.rel}>{l.label}</a>)}</p>
+  )}
+</Band>

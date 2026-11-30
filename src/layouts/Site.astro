@@ -1,0 +1,150 @@
+---
+// Every page's frame, in the campaign's festival-stage look: the gold
+// playhead, the scanlines, the nav (the hex mark and its equalizer, the
+// primary menu, the Party and Sound switches, and the menu's header button),
+// the Top banner area, the page, the Above the footer area, and the footer
+// (the details entry's blurb, email and hotline; the footer menu; the social
+// links; the legal line; the hidden track and its liner notes).
+//
+// `page` is the BackGold page being drawn as `{ id, takes_donations }`, or
+// null on a route with no BackGold page; the menus apply each link's Shows on
+// rule against it. `areas` is the response's `areas`; null draws no area.
+//
+// public/stage.js runs the motion on every page; public/join.js runs the
+// membership set when a page has one. The look is fixed in code
+// (src/styles/murta.css): black, white and gold, by choice.
+import type { Areas } from '@backgold/content'
+import { Analytics, Area, Disclaimer, Menu, MenuButton, Seo } from '@backgold/astro/components'
+import { safeSrc, type MenuPage } from '@backgold/astro/server'
+import { sections } from '../components/sections'
+import { brandCss } from '../lib/brand'
+import { detailsFor, socialOf } from '../lib/murta'
+import '../styles/site.css'
+import '../styles/murta.css'
+
+interface Props {
+  title?: string
+  description?: string
+  image?: string
+  canonicalPath: string
+  noindex?: boolean
+  jsonLd?: object[]
+  page?: MenuPage | null
+  areas?: Areas | null
+}
+
+const bg = Astro.locals.backgold
+if (bg.setup !== null) throw new Error('The site key is not configured; the setup page renders instead of this layout.')
+
+const { site, legal, client } = bg
+const { page, areas = null, ...head } = Astro.props
+const [primary, footer, details] = await Promise.all([client.menu('primary'), client.menu('footer'), detailsFor(Astro.locals)])
+const name = site.name ?? site.domain
+const logo = safeSrc(site.brand.logo_url)
+const shortName = details.shortName ?? name
+const mark = details.mark ?? shortName.slice(0, 2).toUpperCase()
+const social = socialOf(site.social)
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070709" />
+    <Seo {...head} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <style is:inline set:html={brandCss(site.brand)}></style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="playhead" aria-hidden="true"><i></i><b></b></div>
+    <div class="scan" aria-hidden="true"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="lasers" aria-hidden="true"></div>
+
+    <header class="site-header" id="nav">
+      <div class="wrap">
+        <a class="logo" href="/" id="logo" aria-label={`${name}, home`}>
+          {logo ? (
+            <img src={logo} alt="" class="site-logo" />
+          ) : (
+            <span class="mark" aria-hidden="true">{mark}</span>
+          )}
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="name">{shortName}{details.tagline && <small>{details.tagline}</small>}</span>
+        </a>
+        {primary && primary.items.length > 0 && (
+          <>
+            <div class="links"><Menu items={primary.items} label="Primary" page={page} /></div>
+            <details class="nav-narrow">
+              <summary>Menu</summary>
+              <Menu items={primary.items} label="Primary" page={page} />
+            </details>
+          </>
+        )}
+        <span class="bpm" id="navBpm">128 BPM</span>
+        <button class="party-toggle" id="partyBtn" type="button" aria-pressed="false" title="Party mode"><span class="disc" aria-hidden="true"></span><span>Party</span></button>
+        <button class="party-toggle sound" id="soundBtn" type="button" aria-pressed="false" title="Sound on / off"><span>Sound</span></button>
+        {primary && primary.items.length > 0 && <MenuButton items={primary.items} page={page} class="btn sm" />}
+      </div>
+    </header>
+    <Area name="top_banner" areas={areas} components={sections} />
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <Area name="above_footer" areas={areas} components={sections} />
+    <footer class="site-footer">
+      <div class="wrap footer-cols">
+        <div>
+          <h4>{name}</h4>
+          {details.footerBlurb && <p>{details.footerBlurb}</p>}
+          {(details.email || details.hotline) && (
+            <p class="reach">
+              {details.email && (details.emailHref ? <a href={details.emailHref}>{details.email}</a> : details.email)}
+              {details.email && details.hotline && <br />}
+              {details.hotline && (details.hotlineHref ? <a href={details.hotlineHref}>{details.hotline}</a> : details.hotline)}
+            </p>
+          )}
+        </div>
+        {footer && footer.items.length > 0 && (
+          <div class="foot-menu"><Menu items={footer.items} label="Footer" page={page} /></div>
+        )}
+        {social.length > 0 && (
+          <div>
+            <h4>Follow</h4>
+            <div class="social">
+              {social.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+            </div>
+          </div>
+        )}
+      </div>
+      <div class="wrap">
+        <div class="paid">
+          {/*
+            The legal line ("Paid for by …") must appear on every page, as text in
+            the HTML the server sends. It is required by law, and BackGold checks
+            the live home page for it every hour and warns the organization when
+            it is missing. Restyle it freely; do not remove it or render it with
+            client-side script.
+          */}
+          <div class="disclaimer"><Disclaimer legal={legal} /></div>
+          {details.linerNotes.length > 0 && <button class="hidden-track" id="hiddenTrack" type="button">TRK 00 · hidden track</button>}
+        </div>
+        {details.linerNotes.length > 0 && (
+          <div id="liner">
+            <strong>Liner notes</strong>
+            <ol>{details.linerNotes.map((n) => <li>{n}</li>)}</ol>
+          </div>
+        )}
+      </div>
+    </footer>
+    <Analytics />
+    <script is:inline src="/stage.js" defer></script>
+    <script is:inline src="/join.js" defer></script>
+  </body>
+</html>

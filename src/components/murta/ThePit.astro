@@ -1,0 +1,120 @@
+---
+// THE PIT: the sampler that lives under the stage. Eight pads that take a
+// dropped voicemail, a 16-step synthesized beat, a mixer and a master chain,
+// all running in the visitor's browser; nothing is uploaded. Drawn once, by
+// the Voices section, when one of its rows is the Pit (icon "pads"). Hidden
+// until a button with `data-pit-open` opens it. public/pit.js is the engine;
+// it carries four CC0 samples (from the Sonic Pi set) so there is something
+// to play before a real message is loaded.
+//
+// Everything here is the instrument's own labels: part of the drawing, not
+// content.
+---
+<div id="pit" role="dialog" aria-modal="true" aria-label="The Pit sampler">
+  <header>
+    <div class="wrap">
+      <div class="brand"><span class="mark" aria-hidden="true">JM</span><div><h2>The Pit</h2><small>Voices of Washington · sampler</small></div></div>
+      <div class="transport">
+        <button class="tb on" id="power">Power</button>
+        <button class="tb" id="playBtn" disabled>Play</button>
+        <button class="tb rec" id="recBtn" disabled>Rec</button>
+        <div class="bpmbox"><label for="bpm">BPM</label><input id="bpm" type="number" min="60" max="200" value="128"><button class="tb" id="tap" style="padding:6px 10px">Tap</button></div>
+        <span class="pos" id="pos">1.1</span>
+        <div class="meter" aria-hidden="true"><i><b id="mL"></b></i><i><b id="mR"></b></i></div>
+        <button class="tb close" id="closePit">Close ✕</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section class="panel" aria-label="Sample pads">
+        <h3>Voicemail pads <span>drop audio on a pad · keys 1–8 · MIDI notes 36–43</span></h3>
+        <div class="pads" id="pads"></div>
+        <div class="padctl" id="padctl">
+          <div class="ctl"><label>Gain <b id="vGain">0 dB</b></label><input type="range" id="pGain" min="-24" max="6" step="0.5" value="0"></div>
+          <div class="ctl"><label>Pitch <b id="vPitch">0 st</b></label><input type="range" id="pPitch" min="-12" max="12" step="1" value="0"></div>
+          <div class="ctl"><label>Low-pass <b id="vLp">20 kHz</b></label><input type="range" id="pLp" min="200" max="20000" step="10" value="20000"></div>
+          <div class="ctl"><label>Start <b id="vStart">0%</b></label><input type="range" id="pStart" min="0" max="95" step="1" value="0"></div>
+          <div class="toggles">
+            <button class="tg" id="tReverse">Reverse</button>
+            <button class="tg on" id="tQuant">Quantize 1/16</button>
+            <button class="tg" id="tLoop">Loop to grid</button>
+            <button class="tg on" id="tDuck">Duck beat</button>
+            <button class="tg" id="tStutter">Stutter 1/32</button>
+          </div>
+          <div class="padbtns">
+            <button class="tg" id="moveL" title="Move this pad one slot left">◀ Move</button>
+            <button class="tg" id="moveR" title="Move this pad one slot right">Move ▶</button>
+            <button class="tg danger" id="clearPad">Clear pad</button>
+          </div>
+          <div class="load">
+            <label class="tb" style="padding:8px 12px"><input type="file" id="file" accept="audio/*" multiple>Load audio</label>
+            <span>Voicemails export as .wav or .mp3. Load several and they fill empty pads in order. Drag a pad onto another to swap them.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Step sequencer">
+        <h3>Beat <span>16 steps · synthesized kick, snare, hat, bass</span></h3>
+        <div class="seq" id="seq"></div>
+        <div class="seqctl">
+          <div class="ctl"><label>Swing <b id="vSwing">12%</b></label><input type="range" id="swing" min="0" max="60" step="1" value="12"></div>
+          <div class="ctl"><label>Bass note <b id="vBass">A1</b></label><input type="range" id="bass" min="33" max="48" step="1" value="33"></div>
+          <div class="ctl"><label>Hat decay <b id="vHat">40 ms</b></label><input type="range" id="hat" min="15" max="200" step="1" value="40"></div>
+          <div class="toggles"><button class="tg" id="preset1">Four-floor</button><button class="tg" id="preset2">Trap</button><button class="tg" id="preset3">Breaks</button><button class="tg" id="clear">Clear</button></div>
+        </div>
+        <div class="help">Every hit lands on the grid when quantize is on. Duck drops the beat 6 dB under a voice with a 60 ms recovery, so the words stay in front.</div>
+      </section>
+
+      <section class="panel controls" aria-label="Controls">
+        <h3>Controls <span>keys · pads · MIDI · what's loaded</span></h3>
+        <div class="ctrl-grid">
+          <div>
+            <span class="eyebrow">Keyboard</span>
+            <div class="krow" id="keymap"></div>
+            <div class="krow"><kbd class="cap wide" data-k="space">Space</kbd><kbd class="cap" data-k="shift">Shift</kbd><kbd class="cap" data-k="esc">Esc</kbd></div>
+            <dl>
+              <dt>1 – 8</dt><dd>Hit a pad. Hold nothing; it's a one-shot.</dd>
+              <dt>Shift + pad</dt><dd>Same pad, played backwards.</dd>
+              <dt>Space</dt><dd>Beat on and off.</dd>
+              <dt>Esc</dt><dd>Back up to the stage.</dd>
+            </dl>
+          </div>
+          <div>
+            <span class="eyebrow">MIDI</span>
+            <div class="midi" id="midimap"></div>
+            <p class="help">Any class-compliant pad controller. Notes 36–43, the standard bottom row. Chrome and Edge ask once for MIDI access.</p>
+          </div>
+          <div>
+            <span class="eyebrow">How to play</span>
+            <ol class="howto">
+              <li><b>Space</b> starts the beat. Pick a preset or tap steps in.</li>
+              <li><b>Hit pads</b> 1–8. They land on the next 1/16 so you can't be late.</li>
+              <li><b>Click a pad</b> to select it, then shape it: gain, pitch, filter, start point, reverse, loop to grid, stutter.</li>
+              <li><b>Drop a voicemail</b> on any pad. Drag pads onto each other to rearrange. × clears one.</li>
+              <li><b>Rec</b> captures the master. Play it back below the mixer.</li>
+            </ol>
+          </div>
+          <div>
+            <span class="eyebrow">Loaded samples</span>
+            <ul class="credits" id="credits"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel mixer" aria-label="Mixer and master">
+        <h3>Mixer <span>voices · beat · sends · master</span></h3>
+        <div class="strips">
+          <div class="strip"><h4>Voices</h4><div class="ctl"><label>Level <b id="vVoice">0 dB</b></label><input type="range" id="voiceLvl" min="-40" max="6" step="0.5" value="0"></div><div class="ctl"><label>Delay send <b id="vSend">-14 dB</b></label><input type="range" id="send" min="-60" max="0" step="0.5" value="-14"></div></div>
+          <div class="strip"><h4>Beat</h4><div class="ctl"><label>Level <b id="vBeat">-3 dB</b></label><input type="range" id="beatLvl" min="-40" max="6" step="0.5" value="-3"></div><div class="ctl"><label>Duck depth <b id="vDuck">-6 dB</b></label><input type="range" id="duck" min="-24" max="0" step="0.5" value="-6"></div></div>
+          <div class="strip"><h4>Delay</h4><div class="ctl"><label>Time <b id="vDt">3/16</b></label><input type="range" id="dt" min="0" max="4" step="1" value="2"></div><div class="ctl"><label>Feedback <b id="vFb">35%</b></label><input type="range" id="fb" min="0" max="85" step="1" value="35"></div></div>
+          <div class="strip"><h4>Master EQ</h4><div class="ctl"><label>Low 100 Hz <b id="vLo">0 dB</b></label><input type="range" id="eqLo" min="-12" max="12" step="0.5" value="0"></div><div class="ctl"><label>Mid 1.2 kHz <b id="vMid">0 dB</b></label><input type="range" id="eqMid" min="-12" max="12" step="0.5" value="0"></div><div class="ctl"><label>High 8 kHz <b id="vHi">0 dB</b></label><input type="range" id="eqHi" min="-12" max="12" step="0.5" value="0"></div></div>
+          <div class="strip"><h4>Limiter</h4><div class="ctl"><label>Ceiling <b id="vCeil">-1 dB</b></label><input type="range" id="ceil" min="-12" max="0" step="0.5" value="-1"></div><div class="ctl"><label>Gain reduction <b id="vGr">0 dB</b></label><input type="range" id="gr" min="-20" max="0" step="0.1" value="0" disabled></div></div>
+        </div>
+        <div class="bounce" id="bounce"><span class="eyebrow">Last take</span><audio id="take" controls></audio><span class="help">The campaign version hands this take to the team, credited to every voice in it. Here it only plays back.</span></div>
+        <div class="pnote"><b>What's real here:</b> the engine, the timing, the mixer and the master chain all run in your browser right now. Pads 2–5 carry CC0 samples so there's something to play before real messages exist. Pad 1 is held for the Wilhelm scream. Drop any audio file on a pad and it's live.</div>
+      </section>
+    </div>
+  </main>
+</div>
+<script is:inline src="/pit.js" defer></script>

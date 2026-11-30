@@ -1,0 +1,54 @@
+---
+// Portfolio, Strip layout: ON STAGE. Photos from the road as tall
+// cut-corner frames, two to a row, each with its caption in a small black
+// plate. For each row: Image, Title (the caption), Summary (the photo's alt
+// text: what it shows, for people who cannot see it), Link and Kind (a
+// button on the photo, "Watch on YouTube": Kind is its words).
+// Under the photos, when the section's Client label is filled ("Follow the
+// tour"), the site's Utility menu is drawn as the row of social chips.
+import type { Section } from '@backgold/content'
+import { Menu } from '@backgold/astro/components'
+import { safeHref, safeSrc, relFor } from '@backgold/astro/server'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import TrackHead from '../murta/TrackHead.astro'
+import { rows } from '../../lib/section'
+import { text } from '../../lib/format'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const photos = rows(section).flatMap((r) => {
+  const src = safeSrc(r.imageUrl)
+  if (!src) return []
+  const href = safeHref(r.href)
+  return [{ src, caption: text(r.title), alt: text(r.summary) ?? text(r.title) ?? '', href, rel: href ? relFor(href) : undefined, button: text(r.kind) }]
+})
+const followLabel = text(section.copy.clientLabel)
+const bg = Astro.locals.backgold
+const utility = followLabel && bg.setup === null ? await bg.client.menu('utility') : null
+---
+<Band section={section} class="on-stage">
+  <TrackHead kicker={section.copy.kicker} heading={section.copy.heading} />
+  <Prose value={section.copy.body} class="lead" />
+  {photos.length > 0 && (
+    <div class="media">
+      {photos.map((p) => (
+        <figure class="slot pair">
+          <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+          {p.href && p.button && <a class="btn sm yt" href={p.href} target="_blank" rel={p.rel}>{p.button}</a>}
+          {p.caption && <figcaption>{p.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  )}
+  {utility && utility.items.length > 0 && (
+    <>
+      <p class="eyebrow follow-label">{followLabel}</p>
+      <div class="social follow"><Menu items={utility.items} label={followLabel ?? 'Follow'} /></div>
+    </>
+  )}
+</Band>

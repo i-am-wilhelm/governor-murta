@@ -1,39 +1,48 @@
-name: Deploy to BackGold
+# Deploys the site to BackGold hosting. A pull request gets a preview named
+# after its number; a push to main becomes the live site. Both need the
+# repository secret BACKGOLD_DEPLOY_TOKEN: a deploy token from the site's
+# Developer page in BackGold (it opens this one site and nothing else).
+# Until the secret is set, the deploy steps are skipped and the checks still run.
+#
+# There is no package-lock.json yet, so this installs with `npm install`.
+# Once one is committed (README, "Lockfile"), switch to `npm ci` and add
+# `cache: npm` to setup-node.
+name: Deploy
 
-# Every push to main builds the site and deploys it live.
-# Needs one repository secret: BACKGOLD_DEPLOY_TOKEN (starts with bg_deploy_).
-# Optional repository variable: SITE_URL (defaults to https://governormurta.com).
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      HAS_TOKEN: ${{ secrets.BACKGOLD_DEPLOY_TOKEN != '' }}
+      BACKGOLD_DEPLOY_TOKEN: ${{ secrets.BACKGOLD_DEPLOY_TOKEN }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
-      - run: npm install
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
       - run: npm run build
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-      - name: Deploy
-        if: env.HAS_TOKEN == 'true'
+      - name: Link the site
+        if: env.BACKGOLD_DEPLOY_TOKEN != ''
         run: |
           [ -f backgold.json ] || npx backgold link
           npx backgold whoami
-          npx backgold deploy --no-build --promote
-        env:
-          BACKGOLD_DEPLOY_TOKEN: ${{ secrets.BACKGOLD_DEPLOY_TOKEN }}
-      - name: Skip deploy (no token yet)
-        if: env.HAS_TOKEN != 'true'
-        run: echo "::warning::BACKGOLD_DEPLOY_TOKEN secret is not set, so the site was built but not deployed."
+      - name: Preview on BackGold
+        if: github.event_name == 'pull_request' && env.BACKGOLD_DEPLOY_TOKEN != ''
+        run: npx backgold deploy --no-build --preview "pr-${{ github.event.pull_request.number }}"
+      - name: Deploy to BackGold and make it live
+        if: github.event_name != 'pull_request' && env.BACKGOLD_DEPLOY_TOKEN != ''
+        run: npx backgold deploy --no-build --promote

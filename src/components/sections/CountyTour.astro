@@ -1,0 +1,66 @@
+---
+// Map, Directory layout: THE 39 COUNTY TOUR. A grid of every county as a
+// cut-corner button, A to Z and numbered, with a diamond that lights for a
+// county played and blinks for the one up next; a big counter of counties
+// played; a "Now playing" line that follows the pointer; and a legend.
+// Tapping a county pins it (kept in the visitor's browser) and scrolls to
+// the sign-up form. public/stage.js does the hover, pin and scroll.
+//
+// The counties are the Counties content type (Status: Played or Up next),
+// so marking a stop played is an edit in BackGold, not a deploy. The lead is
+// the details entry's Tour lead. The legend's words are the section's Lit
+// label (Played), Starting label (Up next) and Dark label (Your county).
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import TrackHead from '../murta/TrackHead.astro'
+import { text } from '../../lib/format'
+import { countiesFor, detailsFor } from '../../lib/murta'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const [counties, details] = await Promise.all([countiesFor(Astro.locals), detailsFor(Astro.locals)])
+const played = counties.filter((c) => c.status === 'played').length
+const pad = (n: number) => String(n).padStart(2, '0')
+const litLabel = text(section.copy.litLabel)
+const nextLabel = text(section.copy.startingLabel)
+const yoursLabel = text(section.copy.darkLabel)
+---
+<Band section={section} class="county-tour">
+  <TrackHead kicker={section.copy.kicker} heading={section.copy.heading} />
+  <div class="tour-head">
+    <Prose value={details.tourLead} class="lead" />
+    {counties.length > 0 && (
+      <div class="counter"><b>{pad(played)} / {pad(counties.length)}</b>{litLabel && <span>Counties {litLabel.toLowerCase()}</span>}</div>
+    )}
+  </div>
+  {counties.length > 0 && (
+    <>
+      <p class="now" data-now aria-live="polite">Now playing — hover a county</p>
+      <div class="counties" role="list" data-counties>
+        {counties.map((c, i) => (
+          <button
+            type="button"
+            role="listitem"
+            class:list={['county', c.status === 'played' && 'visited', c.status === 'next' && 'next']}
+            data-county={c.name}
+            data-status={c.status === 'played' ? litLabel ?? 'played' : c.status === 'next' ? nextLabel ?? 'up next' : undefined}
+          >
+            <span class="n">{pad(i + 1)}</span>{c.name}<span class="pip" aria-hidden="true"></span>
+          </button>
+        ))}
+      </div>
+      {(litLabel || nextLabel || yoursLabel) && (
+        <div class="legend">
+          {litLabel && <span><i class="v"></i>{litLabel}</span>}
+          {nextLabel && <span><i></i>{nextLabel}</span>}
+          {yoursLabel && <span><i class="p"></i>{yoursLabel}</span>}
+        </div>
+      )}
+    </>
+  )}
+</Band>

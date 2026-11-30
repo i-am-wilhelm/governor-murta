@@ -1,0 +1,31 @@
+---
+// QuoteStrip, Ticker layout: the LED marquee of endorsements under the stage.
+// Each quote is an item in gold; its attribution is the small tag beside it
+// ("Endorsed", "2028", "Announcing"). public/stage.js doubles the lane so it
+// loops; hovering pauses it.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import { rows } from '../../lib/section'
+import { text } from '../../lib/format'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const heading = text(section.copy.heading)
+const items = rows(section)
+  .map((row) => ({ quote: text(row.quote), tag: text(row.attribution) }))
+  .filter((i): i is { quote: string; tag: string | null } => i.quote !== null)
+---
+{items.length > 0 && (
+  <Band section={section} class="marquee">
+    {heading && <h2 class="visually-hidden">{heading}</h2>}
+    <div class="lane" data-lane>
+      {items.map((i) => (
+        <span class="item"><b>{i.quote}</b>{i.tag && <span class="tag">{i.tag}</span>}</span>
+      ))}
+    </div>
+  </Band>
+)}

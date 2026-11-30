@@ -1,6 +1,18 @@
-node_modules/
+# build output
 dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# local secrets and Cloudflare state
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# logs and OS files
+npm-debug.log*
+.DS_Store
 .backgold/
 .env
 .env.*
-.DS_Store

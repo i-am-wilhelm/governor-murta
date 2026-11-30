@@ -1,0 +1,37 @@
+{
+  "key": "murta-for-governor",
+  "name": "Murta for Governor",
+  "version": 1,
+  "variants": {
+    "Hero": ["cover", "statement", "centered"],
+    "QuoteStrip": ["ticker", "row"],
+    "About": ["letter", "books", "right"],
+    "Issues": ["rows", "cards", "drawer", "numbered", "steps"],
+    "StatCards": ["wall", "row"],
+    "Portfolio": ["strip"],
+    "Map": ["directory"],
+    "Cta": ["banner", "card"],
+    "Collection": ["cards", "list"],
+    "FormBlock": ["card", "wide"],
+    "Donate": ["form", "story"]
+  },
+  "areas": {
+    "top_banner": "Under the header",
+    "above_footer": "Just above the footer",
+    "unknown": "after_page"
+  },
+  "entryLayouts": {
+    "post": { "entry": "article", "list": "list" }
+  },
+  "chrome": {
+    "header": ["bar"],
+    "footer": ["columns"],
+    "takeoverBanner": false,
+    "legalLine": true
+  },
+  "starter": {
+    "pages": [],
+    "menus": { "primary": [], "footer": [] },
+    "sections": []
+  }
+}

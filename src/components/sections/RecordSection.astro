@@ -1,0 +1,52 @@
+---
+// About, Books layout: THE RECORD, the liner notes. The heading with its
+// small line (the Role field, "Liner notes · public record"), then the
+// timeline from the Credentials list (Year, Label, Detail), then the pull
+// quote in a black slab with a drawn waveform beside it.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import { rows } from '../../lib/section'
+import { text } from '../../lib/format'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const heading = text(section.copy.heading)
+const role = text(section.copy.role)
+const quote = text(section.copy.quote)
+const source = text(section.copy.quoteSource)
+const entries = rows(section)
+  .map((r) => ({ year: text(r.year), label: text(r.label), detail: text(r.detail) }))
+  .filter((r) => r.label || r.detail)
+---
+<Band section={section} class="record-section">
+  {(heading || role) && (
+    <div class="record-head">
+      {heading && <h2>{heading}</h2>}
+      {role && <span>{role}</span>}
+    </div>
+  )}
+  {entries.length > 0 && (
+    <ol class="record">
+      {entries.map((e) => (
+        <li>
+          <span class="yr">{e.year}</span>
+          <div>
+            {e.label && <h3>{e.label}</h3>}
+            {e.detail && <p class="muted">{e.detail}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  )}
+  {quote && (
+    <figure class="pull">
+      <svg class="wave" viewBox="0 0 120 54" aria-hidden="true"><path data-wave d="" fill="none" stroke="#F5D77C" stroke-width="1.5" /></svg>
+      <blockquote><q>{quote}</q></blockquote>
+      {source && <figcaption class="draft">{source}</figcaption>}
+    </figure>
+  )}
+</Band>

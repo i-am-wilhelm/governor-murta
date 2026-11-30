@@ -1,0 +1,29 @@
+---
+// Stat cards, Wall layout: the figures. Small black cut-corner chips in a
+// wrapping grid: the Value in big gold digits, the Label in small caps under
+// it ("288,763 · Votes, two statewide runs"). The heading, when given, is
+// for screen readers and search; the chips speak for themselves on the page.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import { rows } from '../../lib/section'
+import { literalStat, text } from '../../lib/format'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section } = Astro.props
+const heading = text(section.copy.heading)
+const stats = rows(section)
+  .map((r) => ({ value: literalStat(r.value), label: text(r.label) }))
+  .filter((s) => s.value !== null)
+---
+{stats.length > 0 && (
+  <Band section={section} class="figures-section">
+    {heading && <h2 class="visually-hidden">{heading}</h2>}
+    <div class="figures">
+      {stats.map((s) => <div class="fig"><b>{s.value}</b>{s.label && <span>{s.label}</span>}</div>)}
+    </div>
+  </Band>
+)}

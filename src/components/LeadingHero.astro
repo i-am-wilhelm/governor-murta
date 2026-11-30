@@ -1,0 +1,25 @@
+---
+// The Hero a page opens with, its headline the page's <h1>. PageSections
+// draws it through <Section> so it gets the same preview marker as every
+// other section. The `<Type>:<layout>` entries in sections/index.ts are not
+// consulted for it, so the site's two drawn Hero layouts are picked here:
+// Cover is the stage (HeroStage), Statement the /join opening.
+import type { Section } from '@backgold/content'
+import Hero from './sections/Hero.astro'
+import HeroStage from './sections/HeroStage.astro'
+import HeroStatement from './sections/HeroStatement.astro'
+
+interface Props {
+  section: Section
+  variant?: string
+}
+
+const { section, variant } = Astro.props
+---
+{section.variant === 'cover' ? (
+  <HeroStage section={section} variant={variant} level={1} />
+) : section.variant === 'statement' ? (
+  <HeroStatement section={section} variant={variant} level={1} />
+) : (
+  <Hero section={section} variant={variant} level={1} />
+)}

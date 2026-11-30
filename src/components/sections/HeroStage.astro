@@ -1,0 +1,84 @@
+---
+// Hero, Cover layout: THE STAGE. The page opens on the last flashes of a set
+// going dark under a drawn Capitol; scrolling pulls the house lights up to
+// gold, the headline scrambles into place and the words lock in. The scene,
+// the spectrum and the lip that opens the Pit are drawn by public/stage.js.
+//
+// From BackGold: Kicker (the eyebrow), Headline (`*Fire.*` in gold), Line
+// under it (bold allowed), the two buttons, the Photo and its alt text. The
+// three figures beside the portrait are the details entry's Hero figures
+// ("39 | Counties on the tour"; a value of `{played}` is the number of
+// counties marked Played). The social row is the site's social links.
+import type { Section } from '@backgold/content'
+import Band from './Band.astro'
+import Prose from '../Prose.astro'
+import Headline from '../murta/Headline.astro'
+import { links, media } from '../../lib/section'
+import { text } from '../../lib/format'
+import { countiesFor, detailsFor, figure, socialOf } from '../../lib/murta'
+
+interface Props {
+  section: Section
+  variant?: string
+  level?: 1 | 2
+}
+
+const { section, level = 1 } = Astro.props
+const Heading = level === 1 ? 'h1' : 'h2'
+const kicker = text(section.copy.kicker)
+const headline = text(section.copy.headline)
+const portrait = media(section, 'photoUrl', 'imageUrl')
+const alt = text(section.copy.imageAlt) ?? portrait?.alt ?? ''
+const buttons = links(section)
+const bg = Astro.locals.backgold
+const [details, counties] = await Promise.all([detailsFor(Astro.locals), countiesFor(Astro.locals)])
+const played = counties.filter((c) => c.status === 'played').length
+const figures = details.heroFigures.slice(0, 3).map(figure).map((f) => ({
+  ...f,
+  value: f.value === '{played}' ? String(played) : f.value,
+}))
+const social = bg.setup === null ? socialOf(bg.site.social).slice(0, 6) : []
+---
+<Band section={section} class="hero-cover">
+  <div class="hero-pin" data-stage-pin>
+    <div class="hero-stage" id="heroStage">
+      <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+      <div class="cue" aria-hidden="true"><span>Scroll · house lights</span><i></i></div>
+      <div class="wrap hero-content">
+        <div>
+          {kicker && <p class="eyebrow">{kicker}</p>}
+          {headline && <Heading class="hero-headline"><Headline value={headline} scramble /></Heading>}
+          <Prose value={section.copy.subheadline} class="lede" />
+          {buttons.length > 0 && (
+            <div class="ctas">
+              {buttons.slice(0, 2).map((b, i) => (
+                <a class:list={['btn', i > 0 && 'ghost']} href={b.href} rel={b.rel}>{b.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+        {(portrait || figures.length > 0) && (
+          <div class="hero-side" aria-label="Campaign numbers">
+            {portrait && (
+              <div class="portrait">
+                <img src={portrait.url} alt={alt} loading="eager" fetchpriority="high" decoding="async" />
+              </div>
+            )}
+            {figures.map((f) => (
+              <div class="stat"><b>{f.value}</b>{f.label && <span>{f.label}</span>}</div>
+            ))}
+          </div>
+        )}
+        {social.length > 0 && (
+          <div class="social" aria-label="On social media">
+            {social.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener">{s.label}{s.handle && <> <b>{s.handle}</b></>}</a>
+            ))}
+          </div>
+        )}
+      </div>
+      <canvas id="spectrum" aria-hidden="true"></canvas>
+      <button class="lip" type="button" data-pit-open hidden><span>Open the Pit</span></button>
+    </div>
+  </div>
+</Band>
