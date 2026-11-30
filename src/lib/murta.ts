@@ -40,7 +40,9 @@ async function entriesOf(locals: App.Locals, type: string): Promise<Listed[]> {
   const bg = locals.backgold
   if (bg.setup !== null) return []
   try {
-    const list = await bg.client.entries(type, { limit: 50 })
+    // `include: 'fields'` is what makes a list carry each entry's field values;
+    // without it the API sends titles only.
+    const list = await bg.client.entries(type, { limit: 50, include: 'fields' })
     return ((list?.entries ?? []) as unknown as Listed[]).filter((e) => e && typeof e.title === 'string')
   } catch {
     return []
