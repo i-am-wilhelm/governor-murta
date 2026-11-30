@@ -18,13 +18,14 @@ site would show an empty page.
 
 ## 0. Before entering anything
 
-- [ ] **Which site.** Use the site that serves governormurta.com today (the
-      one whose Developer page made the deploy token in the repository's
-      secrets). Do not make a second site: another site cannot take the
+- [ ] **Which site.** Use **Elect Justin Murta (governormurta.com)**, site
+      `e3bbc3eccfa70f0921db113075d2c949`: the one the repository's deploy
+      token opens. Do not make a second site: another site cannot take the
       domain while this one holds it.
-- [ ] **The site's name** is printed in titles, the footer and the nav's
-      label: `Murta for Governor`. Rename the site if it is called
-      something else.
+- [ ] **The site's name** is printed in titles, the footer heading and the
+      nav's label. It is `Elect Justin Murta` today. The old site called
+      itself `Murta for Governor`, so rename the site to that, unless the
+      campaign prefers the current name.
 - [ ] **No headless switch is needed.** The site already has a promoted
       deploy, so it takes a page at `/join`. If BackGold refuses the slug
       `join`, stop and tell the developer.
