@@ -33,15 +33,14 @@ export const IDS = {
  * and the name, linked to the studio, and under it a quiet link to the
  * designer's page.
  *
- * `about` is that second link's address. lpwa.org's is to be
- * https://iamwilhelm.com/about, which does not exist yet (it answers 404), so
- * it is null here and the link is not drawn. Set it once the page is live.
+ * `about` is that second link's address: this site's own page about the
+ * designer (src/pages/about-the-designer.astro).
  */
 export const DESIGNER: { name: string; line: string; url: string; about: string | null; aboutLabel: string } = {
   name: 'Websites by Wilhelm',
   line: 'Designed and built by',
   url: 'https://iamwilhelm.com',
-  about: null,
+  about: '/about-the-designer',
   aboutLabel: 'About the designer',
 }
 

@@ -1,0 +1,76 @@
+---
+// /about-the-designer: who designed and built the site. The footer's
+// signature links here ("About the designer"; src/lib/campaign.ts, DESIGNER).
+// The words are kept on this page: they are the designer's, not the
+// campaign's, so they are not in BackGold. The page is not in the sitemap or
+// llms.txt, which list the campaign's own pages.
+import Site from '../layouts/Site.astro'
+import { DESIGNER, IDS, SITE } from '../lib/campaign'
+
+if (Astro.locals.backgold.setup !== null) return new Response(null, { status: 503 })
+
+const PATH = '/about-the-designer'
+const PHOTO = { src: '/images/michael-wilhelm.webp', alt: 'Michael Wilhelm, a black-and-white portrait', size: 1024 }
+const title = 'About the Designer · Websites by Wilhelm'
+const description = 'governormurta.com was designed and built by Michael Wilhelm of Websites by Wilhelm, who also designed and built lpwa.org.'
+const url = `${SITE}${PATH}`
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${url}#webpage`,
+        url,
+        name: 'About the Designer',
+        description,
+        isPartOf: { '@id': IDS.website },
+        inLanguage: 'en-US',
+        mainEntity: { '@id': `${url}#michael-wilhelm` },
+      },
+      {
+        '@type': 'Person',
+        '@id': `${url}#michael-wilhelm`,
+        name: 'Michael Wilhelm',
+        url: DESIGNER.url,
+        image: `${SITE}${PHOTO.src}`,
+        jobTitle: 'Designer and developer',
+        worksFor: { '@type': 'Organization', name: DESIGNER.name, url: DESIGNER.url },
+        sameAs: [DESIGNER.url],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'About the designer', item: url },
+        ],
+      },
+    ],
+  },
+]
+---
+<Site title={title} description={description} canonicalPath={PATH} jsonLd={jsonLd} page={null}>
+  <header class="page-header topic-head designer-head">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">About the designer</span></nav>
+      <p class="kicker">{DESIGNER.line} {DESIGNER.name}</p>
+      <h1>About the Designer</h1>
+      <p class="lede">This site was designed and built by Michael Wilhelm, who works as Websites by Wilhelm.</p>
+      <p>Michael is a builder, a writer and a musician. He also designed and built <a href="https://lpwa.org">lpwa.org</a>, the site of the Libertarian Party of Washington, the party that endorsed Justin Murta for Governor.</p>
+      <p>For this campaign he built a festival stage: house lights that come up as you scroll, a tracker for the <a href="/tour">39 County Tour</a>, and the Pit, a sampler that runs in the browser for <a href="/voices">Voices of Washington</a>. The campaign writes its own words and picks its own photos. The design and the code are Michael's.</p>
+      <p>His own writing is at <a href={DESIGNER.url}>iamwilhelm.com</a>.</p>
+    </div>
+    <figure class="designer-photo">
+      <img src={PHOTO.src} alt={PHOTO.alt} width={PHOTO.size} height={PHOTO.size} loading="eager" decoding="async" />
+    </figure>
+  </header>
+
+  <nav class="topic-body topic-more" aria-label="More">
+    <h2>Keep going</h2>
+    <p class="row">
+      <a class="btn" href={DESIGNER.url}>Visit iamwilhelm.com</a>
+      <a class="btn ghost" href="/about">About Justin</a>
+      <a class="btn ghost" href="/">Back to the campaign</a>
+    </p>
+  </nav>
+</Site>
