@@ -517,9 +517,14 @@ export function joinJsonLd(input: { title: string | null; description: string | 
   const url = `${SITE}/join`
   const set = input.sections.find((s) => s.type === 'Issues' && s.variant === 'steps')
   const rows = (set?.data?.items ?? []).filter((r): r is Record<string, unknown> => !!r && typeof r === 'object' && !Array.isArray(r))
-  // The set opens with an introduction (Icon `intro`); the steps are the rows after it.
+  // The set opens with an introduction, not a step: the row whose Icon is
+  // `intro`, or the first row when no Icon is set (as MembershipSet reads it).
+  const SCREENS = ['intro', 'join', 'about', 'pledge', 'dues', 'encore']
   const steps = rows
-    .filter((r) => (text(r.icon) ?? '').toLowerCase() !== 'intro')
+    .filter((r, k) => {
+      const icon = (text(r.icon) ?? '').toLowerCase()
+      return (SCREENS.includes(icon) ? icon : SCREENS[Math.min(k, SCREENS.length - 1)]) !== 'intro'
+    })
     .map((r) => ({ name: plainText(r.title), text: plainText(r.body) }))
     .filter((s): s is { name: string; text: string } => s.name !== null && s.text !== null)
   const nodes: object[] = [
