@@ -10,7 +10,7 @@ import { DESIGNER, IDS, SITE } from '../lib/campaign'
 if (Astro.locals.backgold.setup !== null) return new Response(null, { status: 503 })
 
 const PATH = '/about-the-designer'
-const PHOTO = { src: '/images/michael-wilhelm-portrait.webp', alt: 'Michael Wilhelm, a black-and-white portrait', size: 1200 }
+const PHOTO = { src: '/images/michael-wilhelm-portrait.webp?v=2', alt: 'Michael Wilhelm, a black-and-white portrait', size: 1200 }
 const title = 'About the Designer · Websites by Wilhelm'
 const description = 'governormurta.com was designed and built by Michael Wilhelm of Websites by Wilhelm, who also designed and built lpwa.org.'
 const url = `${SITE}${PATH}`
