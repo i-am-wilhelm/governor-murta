@@ -27,6 +27,9 @@ import EntryCard from '../components/EntryCard.astro'
 import NotFound from '../components/NotFound.astro'
 import PageSections from '../components/PageSections.astro'
 import { sections } from '../components/sections'
+import { addressesOf, homeJsonLd, joinJsonLd, profiles } from '../lib/campaign'
+import { detailsFor } from '../lib/murta'
+import { modifiedOf } from '../lib/routes'
 import { entryCard } from '../lib/section'
 
 const bg = Astro.locals.backgold
@@ -70,6 +73,18 @@ switch (resolved.kind) {
       image: safeSrc(page.meta.image_url) ?? firstImage ?? undefined,
       canonicalPath: page.url,
       jsonLd: jsonLdFor({ site, siteUrl, kind: 'page', page }),
+    }
+    // The home page and /join carry the campaign's own graph
+    // (src/lib/campaign.ts): the home page the site, the candidate, the
+    // committee and the party; /join its page, breadcrumb and steps. The
+    // candidate's and the committee's profile addresses are the Utility
+    // menu's (the "Follow the tour" links), then the site's social links.
+    if (page.is_home) {
+      const [utility, details, modified] = await Promise.all([client.menu('utility').catch(() => null), detailsFor(Astro.locals), modifiedOf(client, siteUrl, '/')])
+      const sameAs = profiles([...addressesOf(utility?.items ?? []), ...site.social.map((s) => s.url)])
+      head.jsonLd = homeJsonLd({ sameAs, email: details.emailHref ? details.email : null, modified })
+    } else if (page.url === '/join') {
+      head.jsonLd = joinJsonLd({ title: page.title, description: page.meta.description, sections, modified: await modifiedOf(client, siteUrl, '/join') })
     }
     break
   }

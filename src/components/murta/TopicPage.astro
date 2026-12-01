@@ -1,0 +1,83 @@
+---
+// A topic page: /about, /platform, /tour, /voices or /faq. Its heading and
+// introduction are the topic's own (src/lib/campaign.ts, TOPICS); under them
+// it draws the home page's sections for that topic, read from BackGold on
+// each request, through the same components the home page uses. So the
+// words are edited in one place, the home page in BackGold, and show in
+// both. A topic with no sections of its own (the questions page) draws its
+// list instead.
+//
+// The page closes with links to other pages on the site.
+import { Section } from '@backgold/astro/components'
+import Site from '../../layouts/Site.astro'
+import { sections } from '../sections'
+import { FAQS, later, builtLastmod, topicJsonLd, topicOf, SHARE_CARD } from '../../lib/campaign'
+import { modifiedOf } from '../../lib/routes'
+
+interface Props {
+  topic: string
+}
+
+const topic = topicOf(Astro.props.topic)
+const bg = Astro.locals.backgold
+if (bg.setup !== null) throw new Error('The site key is not configured; the setup page renders instead of this page.')
+
+const { client, siteUrl } = bg
+const [home, homeChanged] = await Promise.all([
+  topic.draws.length > 0 ? client.page('home').catch(() => null) : null,
+  topic.draws.length > 0 ? modifiedOf(client, siteUrl, '/') : null,
+])
+const drawn = topic.draws.flatMap((key) => (home?.sections ?? []).filter((s) => `${s.type}:${s.variant ?? ''}` === key))
+const modified = later(builtLastmod(topic.path), homeChanged)
+const isFaq = topic.key === 'faq'
+---
+<Site
+  title={topic.title}
+  description={topic.description}
+  image={SHARE_CARD.path}
+  canonicalPath={topic.path}
+  jsonLd={topicJsonLd(topic, modified)}
+  page={null}
+  areas={home?.areas ?? null}
+>
+  <header class="page-header topic-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">{topic.label}</span></nav>
+    <p class="kicker">{topic.kicker}</p>
+    <h1>{topic.h1}</h1>
+    {topic.intro.map((p, i) => <p class:list={[i === 0 && 'lede']}>{p}</p>)}
+  </header>
+
+  {drawn.map((section) => <Section section={section} components={sections} />)}
+
+  {isFaq && (
+    <div class="topic-body faq">
+      {FAQS.map((f) => (
+        <article class="qa">
+          <h2>{f.q}</h2>
+          <p>{f.a}</p>
+        </article>
+      ))}
+    </div>
+  )}
+
+  {topic.list && (
+    <div class="topic-body">
+      <h2>{topic.list.heading}</h2>
+      <dl class="topic-list">
+        {topic.list.items.map((item) => (
+          <div>
+            <dt>{item.name}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )}
+
+  <nav class="topic-body topic-more" aria-label="More from the campaign">
+    <h2>Keep going</h2>
+    <p class="row">
+      {topic.more.map((l, i) => <a class:list={['btn', i > 0 && 'ghost']} href={l.href}>{l.label}</a>)}
+    </p>
+  </nav>
+</Site>

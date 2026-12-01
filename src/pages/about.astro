@@ -1,0 +1,7 @@
+---
+// /about: a topic page (src/lib/campaign.ts, TOPICS; src/components/murta/TopicPage.astro).
+import TopicPage from '../components/murta/TopicPage.astro'
+
+if (Astro.locals.backgold.setup !== null) return new Response(null, { status: 503 })
+---
+<TopicPage topic="about" />
