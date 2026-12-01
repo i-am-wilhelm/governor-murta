@@ -96,6 +96,59 @@ layout (`src/lib/murta.ts`, `ANCHORS`), so renaming a heading moves nothing:
   `Up next`. Marking a county played moves the counter and lights its
   diamond.
 
+## Topic pages, the sitemap and llms.txt
+
+Four of the home page's sections also have a page of their own, so search
+and answer engines have an address to send people to, and there is a
+questions page:
+
+| Address | What it draws |
+| --- | --- |
+| `/about` | About · Letter, the bio trio, the figures and The Record |
+| `/platform` | The Set |
+| `/tour` | The 39 County Tour |
+| `/voices` | Voices of Washington and the Pit |
+| `/faq` | The questions in `src/lib/campaign.ts` |
+
+Each one reads the **home page's own sections from BackGold** on every
+request and draws them with the same components, under a heading and a short
+introduction kept in `src/lib/campaign.ts`. So the words are still edited in
+one place: change the section on the home page in BackGold and both
+addresses change. The introductions, the questions, llms.txt and the JSON-LD
+are the only copy kept in code. They repeat facts already on the site; add
+nothing there the campaign has not published.
+
+`TOPICS` in `src/lib/campaign.ts` is the route list. From it come:
+
+- the pages (`src/pages/about.astro` and the rest, one line each, drawn by
+  `src/components/murta/TopicPage.astro`);
+- `/sitemap.xml` (`src/pages/sitemap.xml.ts`): BackGold's pages with the date
+  each last changed there, and the topic pages with the later of their last
+  commit and the home page's last change;
+- `/llms.txt` (`src/pages/llms.txt.ts`), whose Pages list is the same list;
+- the menus: a link to `/#about`, `/#set`, `/#tour` or `/#voices` is drawn as
+  a link to the page (`routed`), and the footer gains a link to any topic
+  page the footer menu does not reach (`withTopics`). The sections keep
+  their addresses, so shared links still land. Point the menus at the pages
+  in BackGold and that code changes nothing;
+- the "Read Justin's full story" links under the home page's sections.
+
+`/robots.txt` is `src/pages/robots.txt.ts`. These three take the place of
+`@backgold/astro`'s own (turned off in `astro.config.mjs`), which know
+BackGold's pages only.
+
+Do not make a BackGold page with one of those slugs: the code's page wins.
+`/donate` is not a page and is in neither list: it forwards to BackGold's
+donate page (BackGold's receipts and QR codes link to it).
+
+JSON-LD: the home page carries the whole graph (the site, the candidate, the
+committee, the party); every other page names those by `@id`. The
+candidate's and the committee's profile links are read from the Utility menu
+and the site's social links, so they follow BackGold.
+
+The footer's **Websites by Wilhelm** signature is in `src/layouts/Site.astro`,
+with its addresses in `src/lib/campaign.ts` (`DESIGNER`).
+
 ## Work on it locally
 
 Needs Node 22.12 or later.

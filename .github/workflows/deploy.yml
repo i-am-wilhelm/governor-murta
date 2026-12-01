@@ -29,6 +29,10 @@ jobs:
       BACKGOLD_DEPLOY_TOKEN: ${{ secrets.BACKGOLD_DEPLOY_TOKEN }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The whole history: the sitemap dates each topic page by the last
+          # commit to its files (astro.config.mjs).
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 24

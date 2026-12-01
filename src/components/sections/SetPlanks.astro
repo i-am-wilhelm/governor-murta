@@ -7,6 +7,7 @@ import type { Section } from '@backgold/content'
 import Band from './Band.astro'
 import Prose from '../Prose.astro'
 import TrackHead from '../murta/TrackHead.astro'
+import { teaserFor } from '../../lib/campaign'
 import { links, rows } from '../../lib/section'
 import { text } from '../../lib/format'
 
@@ -18,6 +19,8 @@ interface Props {
 const { section } = Astro.props
 const planks = rows(section).filter((r) => text(r.title) || text(r.body))
 const ctas = links(section)
+// On the home page the section links to its own page (src/lib/campaign.ts).
+const teaser = Astro.url.pathname === '/' ? teaserFor(section) : undefined
 ---
 <Band section={section} class="set-planks">
   <div class="fan tr" aria-hidden="true"></div>
@@ -37,4 +40,5 @@ const ctas = links(section)
   {ctas.length > 0 && (
     <p class="ctas">{ctas.map((l, i) => <a class:list={['btn', i > 0 && 'ghost']} href={l.href} rel={l.rel}>{l.label}</a>)}</p>
   )}
+  {teaser && <p class="more"><a href={teaser.path}>{teaser.teaser} →</a></p>}
 </Band>

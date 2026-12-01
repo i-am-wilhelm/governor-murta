@@ -171,7 +171,9 @@
     b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('pinned'));b.classList.add('pinned');try{localStorage.setItem('murta.county',c)}catch(e){}
       const form=document.getElementById('crew')||document.getElementById('join');
       if(now)now.textContent=form?`${c} County pinned. Pick it in the sign-up form below.`:`${c} County pinned.`;
-      if(form)form.scrollIntoView(smooth());});});
+      if(form)form.scrollIntoView(smooth());
+      /* a page with the tour but no sign-up form (/tour): the form is on the home page */
+      else if(location.pathname!=='/')location.href='/#crew';});});
 
   /* ---------- the Pit's entrances ---------- */
   $$('[data-pit-open]').forEach(b=>{if(!PIT){b.hidden=true;return}b.hidden=false;b.addEventListener('click',()=>PIT.open());});

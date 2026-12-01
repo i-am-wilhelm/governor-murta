@@ -47,7 +47,13 @@ const social = bg.setup === null ? socialOf(bg.site.social).slice(0, 6) : []
       <div class="wrap hero-content">
         <div>
           {kicker && <p class="eyebrow">{kicker}</p>}
-          {headline && <Heading class="hero-headline"><Headline value={headline} scramble /></Heading>}
+          {headline && (
+            <Heading class="hero-headline">
+              {/* The page's <h1> names the candidate and the office for search and screen readers; the drawn headline is unchanged. */}
+              {level === 1 && <span class="vh">Justin Murta for Governor of Washington: </span>}
+              <Headline value={headline} scramble />
+            </Heading>
+          )}
           <Prose value={section.copy.subheadline} class="lede" />
           {buttons.length > 0 && (
             <div class="ctas">

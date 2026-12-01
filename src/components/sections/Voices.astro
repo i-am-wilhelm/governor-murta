@@ -16,6 +16,7 @@ import type { Section } from '@backgold/content'
 import Band from './Band.astro'
 import Prose from '../Prose.astro'
 import TrackHead from '../murta/TrackHead.astro'
+import { teaserFor } from '../../lib/campaign'
 import ThePit from '../murta/ThePit.astro'
 import { rows } from '../../lib/section'
 import { text } from '../../lib/format'
@@ -38,6 +39,8 @@ const items = rows(section).map((r, k) => ({
 }))
 const hasPit = items.some((i) => i.icon === 'pads')
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8']
+// On the home page the section links to its own page (src/lib/campaign.ts).
+const teaser = Astro.url.pathname === '/' ? teaserFor(section) : undefined
 ---
 <Band section={section} class="voices-section">
   <TrackHead kicker={section.copy.kicker} heading={section.copy.heading} />
@@ -75,5 +78,6 @@ const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8']
       )}
     </div>
   )}
+  {teaser && <p class="more"><a href={teaser.path}>{teaser.teaser} →</a></p>}
   {hasPit && <ThePit />}
 </Band>
