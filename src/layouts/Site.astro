@@ -159,14 +159,14 @@ const social = socialOf(site.social)
         {/*
           The designer's signature, as on lpwa.org: the mark and "Designed and
           built by Websites by Wilhelm", and a quiet link to the designer's
-          page. Smaller than the legal line above it, and apart from it.
+          page. Both open /about-the-designer in a new tab. Smaller than the legal line above it, and apart from it.
         */}
         <div class="credit">
-          <a class="sig" href={DESIGNER.url} aria-label={DESIGNER.name}>
+          <a class="sig" href={DESIGNER.about ?? DESIGNER.url} target="_blank" rel="noopener" aria-label={`${DESIGNER.name} (opens in a new tab)`}>
             <span class="sigw" aria-hidden="true">W</span>
             <span class="sigt"><small>{DESIGNER.line}</small>{DESIGNER.name}</span>
           </a>
-          {DESIGNER.about && <a class="about" href={DESIGNER.about}>{DESIGNER.aboutLabel}</a>}
+          {DESIGNER.about && <a class="about" href={DESIGNER.about} target="_blank" rel="noopener">{DESIGNER.aboutLabel}</a>}
         </div>
         {details.linerNotes.length > 0 && (
           <div id="liner">
