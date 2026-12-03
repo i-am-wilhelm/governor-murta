@@ -5,9 +5,10 @@
 
    - the playhead (gold scroll line) and the nav's height
    - the hero stage (Hero · Cover): the lighting rig, the Capitol, the
-     scramble, the spectrum, and the house lights coming up on scroll; the
-     copy's fit to the stage, and the bumper that stops a scroll on the
-     stage's last frame
+     scramble, the spectrum, and the house lights coming up, on scroll or
+     on their own after a beat, and staying up; the copy's fit to the
+     stage, the bumper that stops a scroll on the stage's last frame, and
+     the runway folding away once the lights are up
    - the waveform in the record's pull quote
    - the dance floor drawn behind the donate section
    - the county tour (Map · Directory): hover, pin, and the scroll to the form
@@ -113,14 +114,26 @@
     const total=Math.max(1,pin.offsetHeight-stageEl.offsetHeight);prog=clamp(-pin.getBoundingClientRect().top/total,0,1);
     const dy=Math.abs(scrollY-lastY);lastY=scrollY;
     if(!reduce&&!locked&&dy>2)flash(1+Math.min(2,Math.floor(dy/70)),1);
-    if(prog>=.78&&!locked)lock();else if(prog<.5&&locked&&!reduce)unlock();}
-  function lock(){locked=true;stageEl.classList.add('locked');document.documentElement.classList.add('lit');if(!scrambled){scrambled=true;$$('[data-scramble]').forEach((el,i)=>setTimeout(()=>scramble(el),300+i*140));}}
-  function unlock(){locked=false;stageEl.classList.remove('locked');document.documentElement.classList.remove('lit');}
+    if(prog>=.78&&!locked)lock();
+    if(!locked)arm();else if(!folded)settle();}
+  function lock(){locked=true;clearTimeout(idle);stageEl.classList.add('locked');document.documentElement.classList.add('lit');if(!scrambled){scrambled=true;$$('[data-scramble]').forEach((el,i)=>setTimeout(()=>scramble(el),300+i*140));}settle();}
+  /* The lights come up on their own: a visitor who does not scroll gets the lit stage after a beat, and once
+     they are up they stay up, so the top of the page is the whole hero from then on. */
+  const BEAT=1800;let idle=null;
+  function arm(){clearTimeout(idle);if(!reduce)idle=setTimeout(()=>{if(locked)return;if(visible)lock();else arm();},BEAT);}
+  /* The runway: the tall pin gives a first scroll room to bring the lights up. With them up it has done its
+     job, so at the next pause in scrolling it is folded away (murta.css, .stage-set) and the page is held
+     exactly where it was: the hero is then one screen, and nobody scrolls through a stage that no longer changes. */
+  let folded=reduce,settleT=null;
+  function settle(){if(folded)return;clearTimeout(settleT);settleT=setTimeout(fold,260);}
+  function fold(){if(folded)return;folded=true;
+    const y=scrollY,from=pin.getBoundingClientRect().top+y-(parseFloat(getComputedStyle(stageEl).top)||0),run=pin.offsetHeight-stageEl.offsetHeight;
+    document.documentElement.classList.add('stage-set');scrollTo({top:y-clamp(y-from,0,run),behavior:'instant'});}
   addEventListener('scroll',onScroll,{passive:true});
   new IntersectionObserver(en=>{visible=en[0].isIntersecting;if(visible&&!raf)render();}).observe(stageEl);
   setInterval(()=>{if(!locked&&visible&&!reduce&&prog<.35)flash(1,.6)},1700);  /* the set's last flickers at rest */
   render();
-  if(reduce){lock();}else onScroll();
+  if(reduce){lock();}else{onScroll();arm();}
 
   /* fit: when the owner's copy is taller than the stage, shed a step at a time (src/styles/murta.css, .fit-1 to .fit-3) */
   const copy=$('.hero-content',stageEl),FIT=['fit-1','fit-2','fit-3'];
