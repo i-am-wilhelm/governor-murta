@@ -198,9 +198,11 @@ html:not(.lit):has(#heroStage) #nav{--gold:#8d8d93;--gold-2:#d6d6d8;--gold-dim:r
    flick is stopped here by scroll snap; a wheel or trackpad by public/stage.js. */
 .hero-pin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none}
 @media (hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
-  html:has(#heroStage){scroll-snap-type:y proximity}
+  html:has(#heroStage):not(.stage-set){scroll-snap-type:y proximity}
   .hero-pin::after{scroll-snap-align:end;scroll-snap-stop:always}
 }
+/* Once the lights are up the runway is folded away (public/stage.js) and the hero is one screen. */
+html.stage-set .hero-pin{height:auto}
 .bg-section.hero-cover{padding:0}
 .hero-cover>.bg-section-inner{max-width:none;padding:0}
 .hero-content .ctas .btn{text-decoration:none}
