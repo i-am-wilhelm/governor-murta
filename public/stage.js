@@ -5,7 +5,9 @@
 
    - the playhead (gold scroll line) and the nav's height
    - the hero stage (Hero · Cover): the lighting rig, the Capitol, the
-     scramble, the spectrum, and the house lights coming up on scroll
+     scramble, the spectrum, and the house lights coming up on scroll; the
+     copy's fit to the stage, and the bumper that stops a scroll on the
+     stage's last frame
    - the waveform in the record's pull quote
    - the dance floor drawn behind the donate section
    - the county tour (Map · Directory): hover, pin, and the scroll to the form
@@ -119,6 +121,32 @@
   setInterval(()=>{if(!locked&&visible&&!reduce&&prog<.35)flash(1,.6)},1700);  /* the set's last flickers at rest */
   render();
   if(reduce){lock();}else onScroll();
+
+  /* fit: when the owner's copy is taller than the stage, shed a step at a time (src/styles/murta.css, .fit-1 to .fit-3) */
+  const copy=$('.hero-content',stageEl),FIT=['fit-1','fit-2','fit-3'];
+  function fit(){if(!copy)return;stageEl.classList.remove(...FIT);for(const f of FIT){if(copy.offsetTop>=20)break;stageEl.classList.add(f);}}
+  fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+  /* the bumper: a wheel or trackpad scroll that would run past the stage's last frame stops on it once, in
+     either direction, holds while the wheel is still spinning, then lets go. Touch is stopped by scroll snap
+     (murta.css); keys, the scrollbar and the menus' jumps are left alone. */
+  if(!reduce){
+    const QUIET=160,MIN=380,MAX=1300;let held=0,lastWheel=0,aim=0;
+    const bumpY=()=>Math.round(pin.getBoundingClientRect().top+scrollY+pin.offsetHeight-stageEl.offsetHeight-(parseFloat(getComputedStyle(stageEl).top)||0));
+    const stop=(b,t)=>{held=t;scrollTo({top:b,behavior:'instant'});};
+    function onWheel(e){
+      if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)||document.documentElement.classList.contains('pit-open'))return;
+      const t=performance.now(),b=bumpY(),y=scrollY,gap=t-lastWheel;lastWheel=t;
+      if(held){if(t-held<MAX&&(t-held<MIN||gap<QUIET)){e.preventDefault();if(y!==b)scrollTo({top:b,behavior:'instant'});return}held=0;aim=y;}
+      const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+      /* a smooth wheel scroll lags its target, so aim at where the wheel is sending the page, not where it is */
+      aim=(gap<250&&Math.sign(aim-y)===Math.sign(d)?aim:y)+d;
+      if((y<b-1&&aim>=b)||(y>b+1&&aim<=b)){e.preventDefault();aim=b;stop(b,t);}
+    }
+    let wheelOn=false;
+    new IntersectionObserver(en=>{const on=en[0].isIntersecting;if(on===wheelOn)return;wheelOn=on;
+      if(on)addEventListener('wheel',onWheel,{passive:false});else removeEventListener('wheel',onWheel);},{rootMargin:'100% 0px'}).observe(pin);
+  }
 
   /* ---------- spectrum under the stage (idle synth; live from the Pit) ---------- */
   const sp=$('#spectrum');
